@@ -116,41 +116,46 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
 
     // ---------------- Día 9 ----------------
     {
-      titulo: "El pingüino y su pibblecita 🐧",
+      titulo: "El pingüino de la reta 🐧🏀",
       poema: true,
-      carta: `Entre hielo, viento y nieve,
-donde el sol apenas se mueve,
-un pingüino andaba solo,
-tiritando en todo el polo.
+      carta: `La primera vez que te vi
+fue jugando en una reta,
+y desde ese día, la neta,
+ya no supe ni de mí.
 
-Un buen día te vio pasar
-con tu andar de pibblecita,
-y desde entonces, sin dudar,
-te buscó la mejor piedrita.
+Tirabas de tres bien segura,
+botabas el balón bien pro,
+y mi corazón, con locura,
+encestó y ahí se quedó.
 
-Así enamoran los pingüinos, dicen:
-con una piedra chiquita y sincera;
-yo te doy la mía, nadie me lo impide,
-y con ella va mi vida entera.
+Y yo, pingüino medio chueco,
+sin saber ni qué decir,
+me quedé ahí todo quieto,
+pensando: "a esa la quiero pa' mí".
 
-Entre miles de pingüinos gritando,
-tu voz siempre la sabría encontrar;
-ni el heladio ni el viento helando
-de tu lado me podrían apartar.
+Dicen que así ligan los pingüinos:
+le regalan a su chava una piedrita;
+yo cambié balones y caminos
+pa' llegar contigo, mi pibblecita.
+
+Entre miles de pingüinos gritando
+o en una reta llena de ruido,
+tu voz la encuentro aunque esté helando,
+porque es mi sonido favorito.
 
 Y cuando el frío se ponga pesado,
-nos juntamos como hacen ellos:
+hacemos bolita como ellos:
 yo a tu ladito, bien apapachado,
-contando estrellas y destellos.
+como pingüinos, pero más bellos.
 
 Porque un pingüino, cuando ama,
 regresa siempre con su compañera;
-y yo, mi amor, sin tanto drama,
-te escojo en invierno y primavera.
+y yo, desde aquella reta, sin drama,
+te escojo a ti la vida entera.
 
-Así que acepta, mi vida bonita,
-a este pingüino que es solo tuyo:
-te doy mi abrazo, mi piedrita
+Así que ya sabes, mi vida bonita:
+este pingüino es nomás tuyo,
+con todo y su balón y su piedrita,
 y un amor que por nada sustituyo.`,
       foto: null,
       pieDeFoto: null,
