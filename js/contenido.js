@@ -31,6 +31,15 @@ window.CALENDARIO = {
   dias: [
     // ---------------- Día 1 ----------------
     {
+      titulo: "Día 1",
+      carta: `Aquí va tu carta del día 1 💌`,
+      foto: null,
+      pieDeFoto: null,
+      audio: null,
+    },
+
+    // ---------------- Día 2 ----------------
+    {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Un cosito de elf del color que quieras 💖",
@@ -39,16 +48,16 @@ window.CALENDARIO = {
       audio: null,
     },
 
-    // ---------------- Día 2 ----------------
+    // ---------------- Día 3 ----------------
     {
-      titulo: "Día 2",
-      carta: `Aquí va tu carta del día 2 💌`,
+      titulo: "Día 3",
+      carta: `Aquí va tu carta del día 3 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 3 ----------------
+    // ---------------- Día 4 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -59,16 +68,16 @@ window.CALENDARIO = {
       audio: null,
     },
 
-    // ---------------- Día 4 ----------------
+    // ---------------- Día 5 ----------------
     {
-      titulo: "Día 4",
-      carta: `Aquí va tu carta del día 4 💌`,
+      titulo: "Día 5",
+      carta: `Aquí va tu carta del día 5 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 5 ----------------
+    // ---------------- Día 6 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -78,16 +87,16 @@ window.CALENDARIO = {
       audio: null,
     },
 
-    // ---------------- Día 6 ----------------
+    // ---------------- Día 7 ----------------
     {
-      titulo: "Día 6",
-      carta: `Aquí va tu carta del día 6 💌`,
+      titulo: "Día 7",
+      carta: `Aquí va tu carta del día 7 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 7 ----------------
+    // ---------------- Día 8 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -98,22 +107,10 @@ window.CALENDARIO = {
       audio: null,
     },
 
-    // ---------------- Día 8 ----------------
-    {
-      titulo: "Día 8",
-      carta: `Aquí va tu carta del día 8 💌`,
-      foto: null,
-      pieDeFoto: null,
-      audio: null,
-    },
-
     // ---------------- Día 9 ----------------
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
-      carta: null,
-      regalo: "Unas poderosas calcetitas 🧦",
-      escogidoPorMi: true,
-      notaRegalo: "Para tus patitas de pingüino. Estas las escogí yo, así que nada de cambios, guapa 🐧",
+      titulo: "Día 9",
+      carta: `Aquí va tu carta del día 9 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -121,8 +118,11 @@ window.CALENDARIO = {
 
     // ---------------- Día 10 ----------------
     {
-      titulo: "Día 10",
-      carta: `Aquí va tu carta del día 10 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Unas poderosas calcetitas 🧦",
+      escogidoPorMi: true,
+      notaRegalo: "Para tus patitas de pingüino. Estas las escogí yo, así que nada de cambios, guapa 🐧",
       foto: null,
       pieDeFoto: null,
       audio: null,
