@@ -114,10 +114,15 @@ Toma en cuenta que mi amor hacia ti es incondicional, pero puedo decirte varias 
 
     // ---------------- Día 7 ----------------
     {
-      titulo: "Día 7",
-      carta: `Aquí va tu carta del día 7 💌`,
-      foto: null,
-      pieDeFoto: null,
+      titulo: "Un recuerdito para ti 📸",
+      fotoArriba: true,
+      carta: `Me encanta esta foto y es de mis favoritas porque fue la primera foto que nos tomamos juntitos, ahí en paseo. JAJAJA, fue gracioso porque como que siempre quiero tomarme fotos contigo, pero me da pena pedírtelo, y eso que todavía ehhh, mala mía.
+
+Pero me puse muy feliz cuando la tomamos, y fue mi primer fondo de pantalla, que jamás quité en un montón de tiempo, hasta cambiarlo a otro donde estábamos nosotros jijiji.
+
+Te amo mucho y espero tengamos muchas fotos con muchísimos recuerdos más que quisiera pasar junto a ti ❤️🐧`,
+      foto: "fotos/dia07.jpg",
+      pieDeFoto: "Nuestra primera foto juntos ❤️",
       audio: null,
     },
 

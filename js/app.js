@@ -408,6 +408,11 @@
       carta.appendChild(nota);
     }
 
+    if (d.fotoArriba) {
+      const ref = carta.querySelector(".texto");
+      if (ref) carta.querySelectorAll("figure.foto").forEach((f) => carta.insertBefore(f, ref));
+    }
+
     if (C.de) {
       const firma = document.createElement("p");
       firma.className = "firma";
