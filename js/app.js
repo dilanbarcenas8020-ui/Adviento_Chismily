@@ -252,7 +252,7 @@
 
     if (d.carta) {
       const texto = document.createElement("div");
-      texto.className = "texto";
+      texto.className = d.poema ? "texto poema" : "texto";
       String(d.carta).trim().split(/\n\s*\n/).forEach((parrafo) => {
         const p = document.createElement("p");
         parrafo.split("\n").forEach((linea, i) => {

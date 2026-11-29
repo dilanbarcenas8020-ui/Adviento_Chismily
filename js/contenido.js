@@ -116,8 +116,42 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
 
     // ---------------- Día 9 ----------------
     {
-      titulo: "Día 9",
-      carta: `Aquí va tu carta del día 9 💌`,
+      titulo: "El pingüino y su pibblecita 🐧",
+      poema: true,
+      carta: `Entre hielo, viento y nieve,
+donde el sol apenas se mueve,
+un pingüino andaba solo,
+tiritando en todo el polo.
+
+Un buen día te vio pasar
+con tu andar de pibblecita,
+y desde entonces, sin dudar,
+te buscó la mejor piedrita.
+
+Así enamoran los pingüinos, dicen:
+con una piedra chiquita y sincera;
+yo te doy la mía, nadie me lo impide,
+y con ella va mi vida entera.
+
+Entre miles de pingüinos gritando,
+tu voz siempre la sabría encontrar;
+ni el heladio ni el viento helando
+de tu lado me podrían apartar.
+
+Y cuando el frío se ponga pesado,
+nos juntamos como hacen ellos:
+yo a tu ladito, bien apapachado,
+contando estrellas y destellos.
+
+Porque un pingüino, cuando ama,
+regresa siempre con su compañera;
+y yo, mi amor, sin tanto drama,
+te escojo en invierno y primavera.
+
+Así que acepta, mi vida bonita,
+a este pingüino que es solo tuyo:
+te doy mi abrazo, mi piedrita
+y un amor que por nada sustituyo.`,
       foto: null,
       pieDeFoto: null,
       audio: null,

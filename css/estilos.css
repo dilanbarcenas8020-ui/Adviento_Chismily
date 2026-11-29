@@ -404,6 +404,8 @@ h1 span { color: var(--rosa); }
   font-size: 1.6rem;
   line-height: 1.25;
 }
+.carta .texto.poema p { text-align: center; margin-bottom: .9em; }
+
 .carta .foto {
   margin: 18px auto;
   padding: 10px 10px 12px;
