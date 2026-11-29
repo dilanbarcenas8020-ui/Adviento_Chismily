@@ -449,7 +449,7 @@
 
   function lluviaCorazones(cuantos) {
     if (movimientoReducido) return;
-    const simbolos = ["💗", "💙", "❄️", "🐧", "✨", "💌"];
+    const simbolos = ["💗", "❤️", "❄️", "🐧", "✨", "💌"];
     for (let i = 0; i < cuantos; i++) {
       const s = document.createElement("span");
       s.className = "corazon";

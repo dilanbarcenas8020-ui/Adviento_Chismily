@@ -138,12 +138,12 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
     // ---------------- Día 11 ----------------
     {
       titulo: "Otra canción para ti 🎶",
-      carta: `Esta te la dedico a ti, mi amor, porque para nosotros no hay distancia que valga 💙`,
+      carta: `Esta te la dedico a ti, mi vidita, porque para nosotros no hay distancia que le gane a nuestro amor ❤️`,
       cancion: "https://youtu.be/Ayuc2P3j6JE",
       tituloCancion: "1004 Kilómetros · Junior H",
       notaCancion: `Aunque estuvieras a 1004 kilómetros, yo me los echo todos con tal de verte aunque sea un ratito. Porque quiero quedarme contigo de aquí hasta el fin y jamás soltarme de ti ❤️
 
-Así que ya sabes: donde estés, ahí llego. A hueva, mi pa 💨🐧`,
+Así que ya sabes: donde estés, ahí llego. A huevo, mi pa 💨🐧`,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -223,7 +223,7 @@ Así que ya sabes: donde estés, ahí llego. A hueva, mi pa 💨🐧`,
     // ---------------- Día 19 ----------------
     {
       titulo: "Una más para que la cantes 🎶",
-      carta: `Te dedico esta canción, papita, porque así me tienes 🙈`,
+      carta: `Te dedico esta canción, mi amor, porque así me tienes 😘`,
       cancion: "https://youtu.be/-6_HDXEhNO0",
       tituloCancion: "Desvelado · Bobby Pulido",
       notaCancion: `Pude escoger cualquier otra que nos queda, pero por estas fechas me desvelaba pensando en lo bonito que fue poder encontrar a alguien tan maravillosa como tú, mi amor. Me tienes bien desvelado, mi pibblecita, y ni me quejo 😴💗🐧`,
