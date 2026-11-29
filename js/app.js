@@ -187,7 +187,9 @@
     "¿Qué? ¿Cómo que no? Pues no, mi amor 😌",
     "A wilson que la vas a abrir… pero no hoy, Chismily 🎁",
     "Ándale, ya mero, mi vida 💗",
-    "Mi amor, eso es hacer trampa 🙊"
+    "Mi amor, eso es hacer trampa 🙊",
+    "Está bien heladio para que abras esta antes de tiempo, Chismily 🥶",
+    "Uy, está heladio aquí con los pingüinos… mejor espérate, mi amor 🥶🐧"
   ];
   let ultimaFrase = -1;
   function fraseAlAzar() {
