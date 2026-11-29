@@ -107,7 +107,7 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Un poderoso llaverito que escogí para ti 🔑",
+      regalo: "Un poderoso llaverito 🔑",
       escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
@@ -184,7 +184,7 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Unas poderosas calcetitas que escogí para ti 🧦",
+      regalo: "Unas poderosas calcetitas 🧦",
       escogidoPorMi: true,
       notaRegalo: "Para tus patitas de pingüino. Estas las escogí yo, así que nada de cambios, guapa 🐧",
       foto: null,
@@ -234,7 +234,7 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Unos poderosos guantes que escogí para ti 🧤",
+      regalo: "Unos poderosos guantes 🧤",
       escogidoPorMi: true,
       notaRegalo: "Para que no pases heladio. Estos los escogí yo y ya te están esperando 🥶",
       foto: null,

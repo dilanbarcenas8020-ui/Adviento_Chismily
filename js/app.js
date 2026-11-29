@@ -325,7 +325,7 @@
       }
       const pie = document.createElement("p");
       pie.className = "vale-pie";
-      pie.innerHTML = (mio ? "Escogido por mí para ti · Ya está listo " : "Tú escoges · Válido cuando quieras ") + svgUso("pinguino", "vale-pingu");
+      pie.innerHTML = (mio ? "Ya está listo para ti " : "Tú escoges · Válido cuando quieras ") + svgUso("pinguino", "vale-pingu");
       v.appendChild(pie);
       carta.appendChild(v);
 
