@@ -95,11 +95,11 @@ Toma en cuenta que mi amor hacia ti es incondicional, pero puedo decirte varias 
 
     // ---------------- Día 5 ----------------
     {
-      titulo: "Día 5",
-      carta: `Aquí va tu carta del día 5 💌`,
+      titulo: "Escúchame, pibblecita 🎧",
+      carta: `Hoy no te escribo, hoy te hablo… ponte tus audífonos, mi amor 💗`,
       foto: null,
       pieDeFoto: null,
-      audio: null,
+      audio: "audios/dia05.mp3",
     },
 
     // ---------------- Día 6 ----------------
