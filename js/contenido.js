@@ -12,6 +12,8 @@
 //    pieDeFoto: un texto debajo de la foto (o una lista si hay varias).
 //    audio:     la ruta de un mensaje de voz dentro de la carpeta "audios".
 //               Ejemplo:  audio: "audios/dia01.mp3"
+//    cancion:   link de YouTube o Spotify; se reproduce dentro de la carta.
+//    tituloCancion / notaCancion: nombre de la canción y una notita debajo.
 //    regalo:    un vale de regalo. Ejemplo:  regalo: "Un heladito 🍦"
 //    detalleRegalo: texto chiquito debajo del regalo (opcional).
 //    notaRegalo:    para cambiar la frase de "sin pena" de ese vale (opcional).
@@ -31,8 +33,13 @@ window.CALENDARIO = {
   dias: [
     // ---------------- Día 1 ----------------
     {
-      titulo: "Día 1",
-      carta: `Aquí va tu carta del día 1 💌`,
+      titulo: "Nuestra canción de diciembre 🎶",
+      carta: `Te dedico esta canción, mi pibblecita, para iniciar al gobierno 🫡`,
+      cancion: null,   // ← aquí va el link de YouTube o Spotify de "Diciembre"
+      tituloCancion: "Diciembre · Eslabón Armado",
+      notaCancion: `Esta canción es de nosotros porque diciembre siempre me va a saber a ti. Contigo hasta el frío se siente bonito, y no hay heladio que me gane si te tengo cerquita.
+
+Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas, una por día, para que nunca se te olvide lo mucho que te quiero. 🌙🐧`,
       foto: null,
       pieDeFoto: null,
       audio: null,

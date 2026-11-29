@@ -264,6 +264,40 @@
       carta.appendChild(texto);
     }
 
+    // Canción (link de YouTube o Spotify)
+    if (d.cancion) {
+      const url = String(d.cancion);
+      let src = null, tipo = null;
+      let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
+      if (m) { src = `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`; tipo = "youtube"; }
+      m = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);
+      if (m) { src = `https://open.spotify.com/embed/track/${m[1]}`; tipo = "spotify"; }
+      if (src) {
+        const caja = document.createElement("div");
+        caja.className = "cancion " + tipo;
+        const t = document.createElement("p");
+        t.textContent = "🎶 " + (d.tituloCancion || "Dale play");
+        const f = document.createElement("iframe");
+        f.src = src;
+        f.loading = "lazy";
+        f.title = d.tituloCancion || "Canción";
+        f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+        f.allowFullscreen = true;
+        caja.append(t, f);
+        carta.appendChild(caja);
+      }
+    }
+    if (d.notaCancion) {
+      const nc = document.createElement("div");
+      nc.className = "texto nota-cancion";
+      String(d.notaCancion).trim().split(/\n\s*\n/).forEach((parrafo) => {
+        const p = document.createElement("p");
+        p.textContent = parrafo.trim();
+        nc.appendChild(p);
+      });
+      carta.appendChild(nc);
+    }
+
     const pies = lista(d.pieDeFoto);
     lista(d.foto).forEach((src, i) => {
       const fig = document.createElement("figure");
@@ -393,6 +427,7 @@
   function cerrar() {
     if (modal.hidden) return;
     modal.querySelectorAll("audio").forEach((a) => a.pause());
+    modal.querySelectorAll(".cancion iframe").forEach((f) => { f.src = f.src; });
     modal.classList.remove("visible");
     document.body.classList.remove("sin-scroll");
     setTimeout(() => { modal.hidden = true; }, 250);

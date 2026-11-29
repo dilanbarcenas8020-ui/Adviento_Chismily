@@ -428,6 +428,23 @@ h1 span { color: var(--rosa); }
 }
 .carta .voz p { margin: 0 0 8px; font-weight: 600; color: var(--noche-2); }
 .carta .voz audio { display: block; width: 100%; }
+.carta .cancion {
+  margin: 16px 0;
+  padding: 12px;
+  border-radius: 14px;
+  background: #eaf4ff;
+}
+.carta .cancion p { margin: 0 0 8px; font-weight: 600; color: var(--noche-2); }
+.carta .cancion iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
+.carta .cancion.youtube iframe { aspect-ratio: 16 / 9; height: auto; }
+.carta .cancion.spotify iframe { height: 152px; }
+.carta .nota-cancion {
+  margin-top: 6px;
+  padding: 14px 16px 4px;
+  border-left: 4px solid var(--rosa);
+  border-radius: 6px;
+  background: #fff3f6;
+}
 .carta .firma {
   margin: 10px 0 0;
   text-align: right;
