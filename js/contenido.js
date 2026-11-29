@@ -141,9 +141,9 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       carta: `Esta te la dedico a ti, mi amor, porque para nosotros no hay distancia que valga 💙`,
       cancion: "https://youtu.be/Ayuc2P3j6JE",
       tituloCancion: "1004 Kilómetros · Junior H",
-      notaCancion: `Aunque estuvieras a 1004 kilómetros, yo me los aviento todos con tal de verte aunque sea un ratito. Ni el heladio ni la distancia me ganan, Chismily.
+      notaCancion: `Aunque estuvieras a 1004 kilómetros, yo me los echo todos con tal de verte aunque sea un ratito. Porque quiero quedarme contigo de aquí hasta el fin y jamás soltarme de ti ❤️
 
-Así que ya sabes: donde estés, ahí llego. A wilson 🚗💨🐧`,
+Así que ya sabes: donde estés, ahí llego. A hueva, mi pa 💨🐧`,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -226,9 +226,7 @@ Así que ya sabes: donde estés, ahí llego. A wilson 🚗💨🐧`,
       carta: `Te dedico esta canción, papita, porque así me tienes 🙈`,
       cancion: "https://youtu.be/-6_HDXEhNO0",
       tituloCancion: "Desvelado · Bobby Pulido",
-      notaCancion: `Esta va por todas las noches que me quedo despierto pensando en ti JAJAJA. Me tienes bien desvelado, emibot, y ni me quejo.
-
-Así que si un día me ves con ojeras, ya sabes que la culpa es tuya, mi vida 😴💗🐧`,
+      notaCancion: `Pude escoger cualquier otra que nos queda, pero por estas fechas me desvelaba pensando en lo bonito que fue poder encontrar a alguien tan maravillosa como tú, mi amor. Me tienes bien desvelado, mi pibblecita, y ni me quejo 😴💗🐧`,
       foto: null,
       pieDeFoto: null,
       audio: null,
