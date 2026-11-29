@@ -171,20 +171,22 @@
   // Frases con apodos para cuando quiere abrir una casilla antes de tiempo
   const PACIENCIA = [
     "¡Paciencia, mi amor! 🐧",
-    "Nada de trampas, Chismily 👀",
-    "Todavía no, Dayanne 🙈",
-    "Quietecita, chirris ❄️",
-    "Ya casi, papita 🥔",
+    "Irala, irala… Chismily queriendo hacer trampa 👀",
+    "Ándale, Dayanne, tantita paciencia 🙈",
+    "¡Epaa, chirris! Esa todavía no ❄️",
+    "¡Ora! ¿Tan rápido, papita? 🥔",
     "Aguanta tantito, pibble 🐶",
     "Error 404: paciencia no encontrada, emibot 🤖",
-    "Espérame tantito, mi vida 💗",
-    "Ni los pros abren antes, emipro 😎",
-    "Hasta la GOAT tiene que esperar, emigoat 🐐",
+    "A mi casa, adiós 🚶… mentira, aquí te espero, mi vida 💗",
+    "Irala, la emipro queriendo abrir antes 😎",
+    "Hasta la GOAT tiene que esperar, emigoat. A wilson 🐐",
     "Ni Curry la mete desde tan lejos, emicurry 🏀",
     "Todavía no está madurita, fresayanne 🍓",
     "Ni corriendo con esas piernas llegas más rápido, piernas 🦵",
-    "Tranquila, Jamal 😌",
-    "Te estoy viendo, Chismily… ¡paciencia! 👀",
+    "¡Epaa, Jamal! Quieta ahí 😂",
+    "¿Qué? ¿Cómo que no? Pues no, mi amor 😌",
+    "A wilson que la vas a abrir… pero no hoy, Chismily 🎁",
+    "Ándale, ya mero, mi vida 💗",
     "Mi amor, eso es hacer trampa 🙊"
   ];
   let ultimaFrase = -1;
