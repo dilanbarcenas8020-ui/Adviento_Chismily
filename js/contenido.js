@@ -25,7 +25,7 @@
 window.CALENDARIO = {
   año: 2026,
   para: "Chismily",
-  de: "tu pingüino",
+  de: "Piru",
   bienvenida: "Hola, amorcito. Cada día de diciembre te puse una cosilla. Espero te guste, y conste: aunque intentes adelantarte, no podrás, pequeña pibble. 🐧",
 
   dias: [

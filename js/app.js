@@ -292,7 +292,7 @@
       // Regalos que ella escoge (vale para canjear)
       const notasVale = [
         "Canjéalo cuando quieras, ¿eh? Y sin pena, guapa, que ya sé cómo eres 👀",
-        "Me lo cobras cuando se te antoje, mi amor. Sin pena ehhh, que ya sé cómo eres 😏",
+        "Me lo cobras cuando quieras sin pedros, mi amor. Sin pena ehhh, que ya sé cómo eres 😏",
         "Tú escoges cuál, papita. Y sin pena ehhh, guapa, que ya te conozco 🙈",
         "Cuando quieras me lo pides, chirris. Y sin pena ehhh, que ya sé cómo eres 😌"
       ];
@@ -311,8 +311,8 @@
       const notas = mio ? notasMios : notasVale;
 
       const v = document.createElement("div");
-      v.className = "vale" + (mio ? " vale-mio" : "");
-      v.innerHTML = `<p class="vale-etiqueta">${mio ? "🏆 Te ganaste" : "🎁 Vale por"}</p>`;
+      v.className = mio ? "vale vale-mio" : "vale cupon";
+      v.innerHTML = `<p class="vale-etiqueta">${mio ? "🏆 Te ganaste" : "🎟️ Cupón canjeable"}</p>`;
       const nombre = document.createElement("p");
       nombre.className = "vale-nombre";
       nombre.textContent = d.regalo;
@@ -325,8 +325,14 @@
       }
       const pie = document.createElement("p");
       pie.className = "vale-pie";
-      pie.innerHTML = (mio ? "Ya está listo para ti " : "Tú escoges · Válido cuando quieras ") + svgUso("pinguino", "vale-pingu");
+      pie.innerHTML = (mio ? "Ya está listo para ti " : "Válido cuando quieras · No caduca ") + svgUso("pinguino", "vale-pingu");
       v.appendChild(pie);
+      if (!mio) {
+        const talon = document.createElement("p");
+        talon.className = "cupon-talon";
+        talon.textContent = "✂️ Para canjearlo, mándame captura de este cupón 📸";
+        v.appendChild(talon);
+      }
       carta.appendChild(v);
 
       const nota = document.createElement("p");
