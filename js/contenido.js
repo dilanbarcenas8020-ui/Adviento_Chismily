@@ -15,6 +15,7 @@
 //    cancion:   link de YouTube o Spotify; se reproduce dentro de la carta.
 //    tituloCancion / notaCancion: nombre de la canción y una notita debajo.
 //    especial:  true para decorar la carta como especial (con cinta e insignia).
+//    video:     ruta de un video dentro de "videos" (mp4). portadaVideo: imagen de portada.
 //    regalo:    un vale de regalo. Ejemplo:  regalo: "Un heladito 🍦"
 //    detalleRegalo: texto chiquito debajo del regalo (opcional).
 //    notaRegalo:    para cambiar la frase de "sin pena" de ese vale (opcional).
@@ -248,8 +249,10 @@ Para tener poco tiempo para el disfraz, la verdad la rifamos muy bien, amor. Sí
 
     // ---------------- Día 15 ----------------
     {
-      titulo: "Día 15",
-      carta: `Aquí va tu carta del día 15 💌`,
+      titulo: "Un edit para ti 🎬",
+      carta: `Te dejo un edit bien bacano de yo estando con mi negraaa 🎉👻`,
+      video: "videos/dia15.mp4",
+      portadaVideo: "videos/dia15.jpg",
       foto: null,
       pieDeFoto: null,
       audio: null,

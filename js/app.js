@@ -342,6 +342,21 @@
       carta.appendChild(fig);
     });
 
+    lista(d.video).forEach((src, i) => {
+      const caja = document.createElement("div");
+      caja.className = "video";
+      const v = document.createElement("video");
+      v.src = src;
+      v.controls = true;
+      v.playsInline = true;
+      v.setAttribute("playsinline", "");
+      v.preload = "metadata";
+      const portada = lista(d.portadaVideo)[i];
+      if (portada) v.poster = portada;
+      caja.appendChild(v);
+      carta.appendChild(caja);
+    });
+
     lista(d.audio).forEach((src) => {
       const caja = document.createElement("div");
       caja.className = "voz";
@@ -463,7 +478,7 @@
 
   function cerrar() {
     if (modal.hidden) return;
-    modal.querySelectorAll("audio").forEach((a) => a.pause());
+    modal.querySelectorAll("audio, video").forEach((a) => a.pause());
     modal.querySelectorAll(".cancion iframe").forEach((f) => { f.src = f.src; });
     modal.classList.remove("visible");
     document.body.classList.remove("sin-scroll");
