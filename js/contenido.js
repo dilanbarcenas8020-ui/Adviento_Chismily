@@ -226,8 +226,10 @@ window.CALENDARIO = {
 
     // ---------------- Día 21 ----------------
     {
-      titulo: "Día 21",
-      carta: `Aquí va tu carta del día 21 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Una bufanda pro 🧣",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
