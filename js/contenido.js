@@ -15,6 +15,7 @@
 //    regalo:    un vale de regalo. Ejemplo:  regalo: "Un heladito 🍦"
 //    detalleRegalo: texto chiquito debajo del regalo (opcional).
 //    notaRegalo:    para cambiar la frase de "sin pena" de ese vale (opcional).
+//    escogidoPorMi: true si el regalo ya lo escogiste tú (ella no lo elige).
 //
 //  Si algo no lo vas a usar, déjalo en null o bórralo.
 //  Cuidado: cada texto va entre comillas invertidas `así` y cada día
@@ -107,6 +108,7 @@ window.CALENDARIO = {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Un poderoso llaverito que escogí para ti 🔑",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -126,6 +128,7 @@ window.CALENDARIO = {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Unas buenas peelers ✨",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -182,7 +185,8 @@ window.CALENDARIO = {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Unas poderosas calcetitas que escogí para ti 🧦",
-      notaRegalo: "Para tus patitas de pingüino. Sin pena ehhh, guapa, que ya sé cómo eres 🐧",
+      escogidoPorMi: true,
+      notaRegalo: "Para tus patitas de pingüino. Estas las escogí yo, así que nada de cambios, guapa 🐧",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -202,6 +206,7 @@ window.CALENDARIO = {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Un slimesote 🫧",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -230,7 +235,8 @@ window.CALENDARIO = {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Unos poderosos guantes que escogí para ti 🧤",
-      notaRegalo: "Para que no pases heladio. Pídemelos cuando quieras y sin pena ehhh, guapa 🥶",
+      escogidoPorMi: true,
+      notaRegalo: "Para que no pases heladio. Estos los escogí yo y ya te están esperando 🥶",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -250,6 +256,7 @@ window.CALENDARIO = {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Un penpensito 🐧",
+      escogidoPorMi: true,
       detalleRegalo: "Tu propio peluchito de pingüino para apapachar",
       foto: null,
       pieDeFoto: null,

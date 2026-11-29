@@ -289,23 +289,30 @@
     });
 
     if (d.regalo) {
-      const notas = [
+      // Regalos que ella escoge (vale para canjear)
+      const notasVale = [
         "Canjéalo cuando quieras, ¿eh? Y sin pena, guapa, que ya sé cómo eres 👀",
         "Me lo cobras cuando se te antoje, mi amor. Sin pena ehhh, que ya sé cómo eres 😏",
-        "No caduca, papita. Y sin pena ehhh, guapa, que ya te conozco 🙈",
-        "Cuando quieras me lo pides, chirris. Y sin pena ehhh, que ya sé cómo eres 😌",
-        "A wilson que te lo cumplo. Pídemelo cuando quieras y sin pena ehhh, guapa 👀",
-        "Canjéalo cuando quieras, mi vida. Sin pena ehhh, guapa, que ya sé cómo eres 💗",
-        "Ándale, cóbramelo cuando quieras, emigoat. Y sin pena ehhh, que ya sé cómo eres 😎",
-        "Irala, ya tiene otro regalito. Pídelo cuando quieras y sin pena ehhh, Chismily 👀",
-        "Es tuyo cuando quieras, fresayanne. Sin pena ehhh, guapa, que ya te conozco 🍓"
+        "Tú escoges cuál, papita. Y sin pena ehhh, guapa, que ya te conozco 🙈",
+        "Cuando quieras me lo pides, chirris. Y sin pena ehhh, que ya sé cómo eres 😌"
       ];
-      const conRegalo = C.dias.map((x, i) => (x && x.regalo ? i + 1 : 0)).filter(Boolean);
-      const idx = Math.max(0, conRegalo.indexOf(n));
+      // Regalos que yo escogí y ya están listos
+      const notasMios = [
+        "Este lo escogí yo, así que nada de cambios ni devoluciones, papita 😌 Ya te está esperando.",
+        "¿Qué? ¿Cómo que no puedes escogerlo? Pues no, este ya lo escogí yo, Chismily 😏",
+        "Irala, ya se ganó su regalito. Lo escogí especialmente para ti, mi amor 💗",
+        "Este no lo escoges tú, chirris: ya te lo tengo listito 🐧",
+        "A wilson que te va a gustar, lo escogí yo con mucho amor, mi vida 💗",
+        "Ándale, ya te ganaste este que escogí yo, emigoat. Ya está preparado 😎"
+      ];
+      const mio = !!d.escogidoPorMi;
+      const grupo = C.dias.map((x, i) => (x && x.regalo && !!x.escogidoPorMi === mio ? i + 1 : 0)).filter(Boolean);
+      const idx = Math.max(0, grupo.indexOf(n));
+      const notas = mio ? notasMios : notasVale;
 
       const v = document.createElement("div");
-      v.className = "vale";
-      v.innerHTML = '<p class="vale-etiqueta">🎁 Vale por</p>';
+      v.className = "vale" + (mio ? " vale-mio" : "");
+      v.innerHTML = `<p class="vale-etiqueta">${mio ? "🏆 Te ganaste" : "🎁 Vale por"}</p>`;
       const nombre = document.createElement("p");
       nombre.className = "vale-nombre";
       nombre.textContent = d.regalo;
@@ -318,7 +325,7 @@
       }
       const pie = document.createElement("p");
       pie.className = "vale-pie";
-      pie.innerHTML = "Válido cuando tú quieras · No caduca " + svgUso("pinguino", "vale-pingu");
+      pie.innerHTML = (mio ? "Escogido por mí para ti · Ya está listo " : "Tú escoges · Válido cuando quieras ") + svgUso("pinguino", "vale-pingu");
       v.appendChild(pie);
       carta.appendChild(v);
 

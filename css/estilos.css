@@ -499,6 +499,16 @@ h1 span { color: var(--rosa); }
   color: var(--rojo-2);
 }
 
+.carta .vale-mio {
+  border-color: #3f7fc4;
+  background:
+    radial-gradient(circle at 0 50%, var(--papel) 11px, transparent 12px),
+    radial-gradient(circle at 100% 50%, var(--papel) 11px, transparent 12px),
+    linear-gradient(160deg, #eef7ff, #c9e4fb);
+}
+.carta .vale-mio .vale-etiqueta { color: #2c639f; }
+.carta .vale-mio .vale-pie { color: #4a6a8c; }
+
 /* Lluvia de corazones */
 .corazon {
   position: fixed;
