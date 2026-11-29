@@ -31,8 +31,9 @@ window.CALENDARIO = {
   dias: [
     // ---------------- Día 1 ----------------
     {
-      titulo: "Día 1",
-      carta: `Aquí va tu carta del día 1 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un cosito de elf del color que quieras 💖",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -51,7 +52,8 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Un heladito 🍦",
+      regalo: "Un poderoso llaverito 🔑",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -70,7 +72,7 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Elige un cosito de Sephora 🛍️",
+      regalo: "Un heladito 🍦",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -89,7 +91,8 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Un blush, el que tú quieras 💄",
+      regalo: "Unas buenas peelers ✨",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -108,8 +111,9 @@ window.CALENDARIO = {
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Un poderoso llaverito 🔑",
+      regalo: "Unas poderosas calcetitas 🧦",
       escogidoPorMi: true,
+      notaRegalo: "Para tus patitas de pingüino. Estas las escogí yo, así que nada de cambios, guapa 🐧",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -126,25 +130,14 @@ window.CALENDARIO = {
 
     // ---------------- Día 11 ----------------
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
-      carta: null,
-      regalo: "Unas buenas peelers ✨",
-      escogidoPorMi: true,
+      titulo: "Día 11",
+      carta: `Aquí va tu carta del día 11 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
     // ---------------- Día 12 ----------------
-    {
-      titulo: "Día 12",
-      carta: `Aquí va tu carta del día 12 💌`,
-      foto: null,
-      pieDeFoto: null,
-      audio: null,
-    },
-
-    // ---------------- Día 13 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -155,10 +148,20 @@ window.CALENDARIO = {
       audio: null,
     },
 
+    // ---------------- Día 13 ----------------
+    {
+      titulo: "Día 13",
+      carta: `Aquí va tu carta del día 13 💌`,
+      foto: null,
+      pieDeFoto: null,
+      audio: null,
+    },
+
     // ---------------- Día 14 ----------------
     {
-      titulo: "Día 14",
-      carta: `Aquí va tu carta del día 14 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un blush, el que tú quieras 💄",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -166,9 +169,8 @@ window.CALENDARIO = {
 
     // ---------------- Día 15 ----------------
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
-      carta: null,
-      regalo: "Un cosito de elf del color que quieras 💖",
+      titulo: "Día 15",
+      carta: `Aquí va tu carta del día 15 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -176,8 +178,11 @@ window.CALENDARIO = {
 
     // ---------------- Día 16 ----------------
     {
-      titulo: "Día 16",
-      carta: `Aquí va tu carta del día 16 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Unos poderosos guantes 🧤",
+      escogidoPorMi: true,
+      notaRegalo: "Para que no pases heladio. Estos los escogí yo y ya te están esperando 🥶",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -185,26 +190,14 @@ window.CALENDARIO = {
 
     // ---------------- Día 17 ----------------
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
-      carta: null,
-      regalo: "Unas poderosas calcetitas 🧦",
-      escogidoPorMi: true,
-      notaRegalo: "Para tus patitas de pingüino. Estas las escogí yo, así que nada de cambios, guapa 🐧",
+      titulo: "Día 17",
+      carta: `Aquí va tu carta del día 17 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
     // ---------------- Día 18 ----------------
-    {
-      titulo: "Día 18",
-      carta: `Aquí va tu carta del día 18 💌`,
-      foto: null,
-      pieDeFoto: null,
-      audio: null,
-    },
-
-    // ---------------- Día 19 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -215,16 +208,16 @@ window.CALENDARIO = {
       audio: null,
     },
 
-    // ---------------- Día 20 ----------------
+    // ---------------- Día 19 ----------------
     {
-      titulo: "Día 20",
-      carta: `Aquí va tu carta del día 20 💌`,
+      titulo: "Día 19",
+      carta: `Aquí va tu carta del día 19 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 21 ----------------
+    // ---------------- Día 20 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -235,13 +228,20 @@ window.CALENDARIO = {
       audio: null,
     },
 
+    // ---------------- Día 21 ----------------
+    {
+      titulo: "Día 21",
+      carta: `Aquí va tu carta del día 21 💌`,
+      foto: null,
+      pieDeFoto: null,
+      audio: null,
+    },
+
     // ---------------- Día 22 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Unos poderosos guantes 🧤",
-      escogidoPorMi: true,
-      notaRegalo: "Para que no pases heladio. Estos los escogí yo y ya te están esperando 🥶",
+      regalo: "Elige un cosito de Sephora 🛍️",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -266,6 +266,6 @@ window.CALENDARIO = {
       foto: null,
       pieDeFoto: null,
       audio: null,
-    },
+    }
   ]
 };
