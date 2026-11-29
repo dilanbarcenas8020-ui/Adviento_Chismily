@@ -49,6 +49,9 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(f || "")) fechaPrueba = f;
   }
 
+  // Vista previa solo para Piru: ?vista=piru2026 abre todas las casillas
+  const vistaPrevia = new URLSearchParams(location.search).get("vista") === "piru2026";
+
   const zona = (() => {
     try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined; }
     catch (e) { return undefined; }
@@ -82,6 +85,7 @@
   }
 
   function disponibles(h) {
+    if (vistaPrevia) return TOTAL;
     if (h.y < AÑO || (h.y === AÑO && h.m < 12)) return 0;
     if (h.y > AÑO) return TOTAL;
     return Math.min(h.d, TOTAL);
@@ -97,9 +101,10 @@
     catch (e) { return new Set(); }
   }
   function guardarAbiertos() {
+    if (vistaPrevia) return;
     try { localStorage.setItem(CLAVE, JSON.stringify([...abiertos])); } catch (e) { /* nada */ }
   }
-  const abiertos = leerAbiertos();
+  const abiertos = vistaPrevia ? new Set() : leerAbiertos();
 
   // ---------------- Pintar calendario ----------------
   let disp = 0;
@@ -151,7 +156,9 @@
     $("#barra").style.width = (abiertasValidas / TOTAL) * 100 + "%";
 
     let txt;
-    if (disp === 0) {
+    if (vistaPrevia) {
+      txt = "👀 Vista previa: todas las casillas abiertas (solo para ti)";
+    } else if (disp === 0) {
       const f = diasFaltan(hoyActual, 1);
       txt = f === 1 ? "🎁 ¡Mañana se abre la primera casilla!" : `❄️ Faltan ${f} días para abrir la primera casilla`;
     } else if (esDiciembre && hoyActual.d <= TOTAL) {
