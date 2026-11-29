@@ -68,8 +68,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 5 ----------------
     {
-      titulo: "Día 5",
-      carta: `Aquí va tu carta del día 5 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Elige un cosito de Sephora 🛍️",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -145,8 +146,10 @@ window.CALENDARIO = {
 
     // ---------------- Día 13 ----------------
     {
-      titulo: "Día 13",
-      carta: `Aquí va tu carta del día 13 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Sorpresa misteriosa de la sorpresa 🤫",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
