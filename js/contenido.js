@@ -226,11 +226,11 @@ Así que ya sabes: donde estés, ahí llego. A huevo, mi pa 💨🐧`,
     {
       titulo: "Mi foto favorita 🐉",
       fotoArriba: true,
-      carta: `Esta es mi foto favorita de nosotros: nuestro intento de cosplay de Astrid e Hipo de Cómo entrenar a tu dragón JAJAJA. Quedamos bien acá, ¿o no?
+      carta: `Esta es mi foto favorita de nosotros: nuestro intento de cosplay de Astrid e Hipo JAJAJA. Quedamos bien acá, ¿o no?
 
 La neta no sabría explicarte por qué es mi favorita, solo sé que, como siempre, sales muy bonita, pero ahí te sentí más preciosa que nunca, mi amor.
 
-Y es que Hipo era el más torpe de todo Berk y aun así se quedó con Astrid, la más chida de todas. Así que ya sabes quién es el más suertudo de esta historia JAJAJA. Te amo, mi vikinga favorita ❤️🐉🐧`,
+Para tener poco tiempo para el disfraz, la verdad la rifamos muy bien, amor. Sí o sí, el siguiente año, con tiempo, seremos los más proooos. Te amoooo muchísimo, mi vikinga ❤️🐉🐧`,
       foto: "fotos/dia13.jpg",
       pieDeFoto: "Nuestro intento de Astrid e Hipo 🐉",
       audio: null,
