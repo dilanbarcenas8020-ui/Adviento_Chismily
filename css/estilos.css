@@ -238,9 +238,12 @@ h1 span { color: var(--rosa); }
   bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 80;
   max-width: calc(100% - 32px);
-  padding: 12px 18px;
-  border-radius: 999px;
+  width: max-content;
+  pointer-events: none;
+  padding: 12px 20px;
+  border-radius: 22px;
   font-weight: 500;
+  line-height: 1.35;
   text-align: center;
   color: var(--noche);
   background: #ffffff;

@@ -168,7 +168,32 @@
   }
 
   // ---------------- Tocar casilla ----------------
-  const PACIENCIA = ["¡Paciencia! 🐧", "Nada de trampas 👀", "Todavía no se puede 🙈", "Ya casi… ❄️"];
+  // Frases con apodos para cuando quiere abrir una casilla antes de tiempo
+  const PACIENCIA = [
+    "¡Paciencia, mi amor! 🐧",
+    "Nada de trampas, Chismily 👀",
+    "Todavía no, Dayanne 🙈",
+    "Quietecita, chirris ❄️",
+    "Ya casi, papita 🥔",
+    "Aguanta tantito, pibble 🐶",
+    "Error 404: paciencia no encontrada, emibot 🤖",
+    "Espérame tantito, mi vida 💗",
+    "Ni los pros abren antes, emipro 😎",
+    "Hasta la GOAT tiene que esperar, emigoat 🐐",
+    "Ni Curry la mete desde tan lejos, emicurry 🏀",
+    "Todavía no está madurita, fresayanne 🍓",
+    "Ni corriendo con esas piernas llegas más rápido, piernas 🦵",
+    "Tranquila, Jamal 😌",
+    "Te estoy viendo, Chismily… ¡paciencia! 👀",
+    "Mi amor, eso es hacer trampa 🙊"
+  ];
+  let ultimaFrase = -1;
+  function fraseAlAzar() {
+    let i;
+    do { i = Math.floor(Math.random() * PACIENCIA.length); } while (i === ultimaFrase && PACIENCIA.length > 1);
+    ultimaFrase = i;
+    return PACIENCIA[i];
+  }
 
   function tocar(n, boton) {
     if (n > disp) {
@@ -176,8 +201,7 @@
       void boton.offsetWidth;
       boton.classList.add("temblar");
       const f = diasFaltan(hoyActual, n);
-      const frase = PACIENCIA[n % PACIENCIA.length];
-      aviso(f === 1 ? `Esta se abre mañana. ${frase}` : `Faltan ${f} días para esta. ${frase}`);
+      aviso(`${fraseAlAzar()} ${f === 1 ? "Esta se abre mañana." : `Faltan ${f} días para esta.`}`);
       return;
     }
     abrir(n);
@@ -189,7 +213,7 @@
     t.textContent = texto;
     t.classList.add("visible");
     clearTimeout(temporizadorAviso);
-    temporizadorAviso = setTimeout(() => t.classList.remove("visible"), 2600);
+    temporizadorAviso = setTimeout(() => t.classList.remove("visible"), 3400);
   }
 
   // ---------------- Modal ----------------
