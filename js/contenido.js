@@ -50,7 +50,8 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Un cosito de elf del color que quieras 💖",
+      regalo: "Un poderoso llaverito 🔑",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -84,10 +85,9 @@ Toma en cuenta que mi amor hacia ti es incondicional, pero puedo decirte varias 
 
     // ---------------- Día 4 ----------------
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
+      titulo: "¡Felices 10 meses, mi amorcito! 💗",
       carta: null,
-      regalo: "Un poderoso llaverito 🔑",
-      escogidoPorMi: true,
+      regalo: "Un cosito de elf del color que quieras 💖",
       foto: null,
       pieDeFoto: null,
       audio: null,
