@@ -240,6 +240,18 @@
     const d = C.dias[n - 1] || {};
     const carta = $("#carta");
     carta.innerHTML = "";
+    carta.className = d.especial ? "carta especial" : "carta";
+
+    if (d.especial) {
+      carta.insertAdjacentHTML("beforeend",
+        svgUso("pinguino", "esquina-pingu izq") + svgUso("pinguino", "esquina-pingu der"));
+      if (d.cinta) {
+        const cinta = document.createElement("p");
+        cinta.className = "cinta";
+        cinta.textContent = d.cinta;
+        carta.appendChild(cinta);
+      }
+    }
 
     const fecha = document.createElement("p");
     fecha.className = "fecha";
@@ -249,6 +261,13 @@
     const h2 = document.createElement("h2");
     h2.textContent = d.titulo || `Día ${n}`;
     carta.appendChild(h2);
+
+    if (d.insignia) {
+      const ins = document.createElement("p");
+      ins.className = "insignia";
+      ins.textContent = d.insignia;
+      carta.appendChild(ins);
+    }
 
     if (d.carta) {
       const texto = document.createElement("div");
@@ -393,6 +412,12 @@
       const firma = document.createElement("p");
       firma.className = "firma";
       firma.textContent = `Con amor, ${C.de}`;
+      if (d.especial) {
+        const sello = document.createElement("span");
+        sello.className = "sello-carta";
+        sello.textContent = "♥";
+        firma.prepend(sello);
+      }
       carta.appendChild(firma);
     }
 
@@ -422,7 +447,7 @@
   $("#sobre").addEventListener("click", () => {
     if (modal.classList.contains("abriendo")) return;
     modal.classList.add("abriendo");
-    lluviaCorazones(diaAbierto === TOTAL ? 60 : 24);
+    lluviaCorazones(diaAbierto === TOTAL || (C.dias[diaAbierto - 1] || {}).especial ? 60 : 24);
     setTimeout(() => {
       modal.classList.add("mostrar-carta");
       abiertos.add(diaAbierto);

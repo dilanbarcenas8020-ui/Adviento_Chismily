@@ -14,6 +14,7 @@
 //               Ejemplo:  audio: "audios/dia01.mp3"
 //    cancion:   link de YouTube o Spotify; se reproduce dentro de la carta.
 //    tituloCancion / notaCancion: nombre de la canción y una notita debajo.
+//    especial:  true para decorar la carta como especial (con cinta e insignia).
 //    regalo:    un vale de regalo. Ejemplo:  regalo: "Un heladito 🍦"
 //    detalleRegalo: texto chiquito debajo del regalo (opcional).
 //    notaRegalo:    para cambiar la frase de "sin pena" de ese vale (opcional).
@@ -57,8 +58,25 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
 
     // ---------------- Día 3 ----------------
     {
-      titulo: "Día 3",
-      carta: `Aquí va tu carta del día 3 💌`,
+      titulo: "Mi primera carta para ti 💌",
+      especial: true,
+      cinta: "✨ Primera carta del adviento ✨",
+      insignia: "Mañana cumplimos 10 meses 💗",
+      carta: `Hola, mi amorcito.
+
+Espero te esté gustando este calendario de adviento que te hice con mucho cariño y esfuerzo, con todo mi corazón. Esta carta te llegará un día antes de nuestro décimo mes; esto de hecho era parte del regalo de nuestro día del mes, pero no me podía esperar, así que lo inicié antes para que quedara mejor.
+
+Te amo muchísimo, mi amor. Neta no puedo esperar para que por fin tengamos 10 meses, y neta que pronto se viene el tremendo año juntos de relación.
+
+Siempre, siempre me encantará hacerte la persona más feliz, deseada y amada del mundo. Sé que a veces se me puede ir, pero no puedo controlar mis cosas personales, más aparte de ser como siempre soy contigo. No lo pongo de excusa, sino como un tipo de aviso del porqué luego no parece que me esfuerzo mucho por lo nuestro.
+
+Tengo muchas metas, y una de las más importantes que llevo en mente conmigo tiene que ver con el día que te empecé a amar desde el fondo de mi corazón. Claro que cumpliré todas, pero no soy perfecto para poder hacerlo todo a la perfección; pero sí soy alguien apasionado y esmerado cuando de verdad quiero conseguir algo y tengo prioridades que me hacen olvidarme de todo lo demás.
+
+El caso más grande es el querer hacerte feliz, mi vida. Quiero todo contigo, y espero que esta pequeña carta, con palabras que luego no digo, sea de tu agrado o no sea muy rara. Te amo mucho, mi amor, y ya sabes que de mis metas más grandes eres tú, guapa.
+
+Te amo, te adoro, te aprecio, me encantas, me fascinas, me cautivas, me impresionas, me apasionas, me enamoras, me gustas, te quiero, me enloqueces, te necesito, me tienes, me completas… eso y millones de cosas más.
+
+Toma en cuenta que mi amor hacia ti es incondicional, pero puedo decirte varias razones por las cuales te amo de igual manera.`,
       foto: null,
       pieDeFoto: null,
       audio: null,
