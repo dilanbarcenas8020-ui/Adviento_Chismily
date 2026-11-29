@@ -95,8 +95,8 @@ Toma en cuenta que mi amor hacia ti es incondicional, pero puedo decirte varias 
 
     // ---------------- Día 5 ----------------
     {
-      titulo: "Escúchame, pibblecita 🎧",
-      carta: `Hoy no te escribo, hoy te hablo… ponte tus audífonos, mi amor 💗`,
+      titulo: "Préstame un oído, oiga ahh JOJOJO",
+      carta: `Hoy toca hablarte un ratito, mi amor. Ponte los cascos, guapa.`,
       foto: null,
       pieDeFoto: null,
       audio: "audios/dia05.mp3",
