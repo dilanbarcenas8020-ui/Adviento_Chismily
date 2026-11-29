@@ -1,0 +1,393 @@
+(function () {
+  "use strict";
+
+  const C = window.CALENDARIO || { dias: [] };
+  const AÑO = C.año || new Date().getFullYear();
+  const TOTAL = 24;
+  const CLAVE = "adviento-chismily-abiertos-" + AÑO;
+
+  // Orden revuelto de las casillas, como en un calendario de verdad
+  const ORDEN = [7, 15, 2, 20, 11, 4, 18, 1, 23, 9, 13, 6, 22, 3, 17, 10, 24, 5, 14, 19, 8, 12, 21, 16];
+
+  const DATOS = [
+    "Los pingüinos papúa le regalan piedritas a su pareja para construir el nido. Es su forma de decir «te quiero».",
+    "Muchos pingüinos vuelven con la misma pareja temporada tras temporada.",
+    "Un pingüino puede reconocer la voz de su pareja entre miles de pingüinos gritando a la vez.",
+    "El pingüino emperador es el más grande de todos: puede medir más de un metro de alto.",
+    "El pingüino más pequeño es el pingüino azul: mide apenas unos 30 cm.",
+    "Casi todos los pingüinos viven en el hemisferio sur. Solo el de Galápagos llega un poquito al norte del ecuador.",
+    "Su traje blanco y negro es camuflaje: desde arriba se confunden con el mar oscuro y desde abajo con la luz.",
+    "Pueden beber agua salada: tienen una glándula especial que les quita la sal.",
+    "El papá pingüino emperador cuida el huevo sobre sus patas durante unos dos meses, casi sin comer.",
+    "Cuando hace muchísimo frío, los pingüinos se juntan en un gran abrazo grupal para darse calor.",
+    "El pingüino papúa es el ave buceadora más rápida: nada a unos 36 km/h.",
+    "A un grupo de pingüinos flotando en el agua se le llama «balsa».",
+    "Para ir más rápido sobre el hielo, se acuestan y se deslizan de panza como en un tobogán.",
+    "Una vez al año cambian todas sus plumas al mismo tiempo, y mientras tanto no pueden meterse al mar.",
+    "Tienen las plumas más apretadas que casi cualquier otra ave, como un abrigo impermeable.",
+    "Existen alrededor de 18 especies de pingüinos en el mundo.",
+    "No pueden volar por el aire, pero «vuelan» bajo el agua usando sus aletas.",
+    "El pingüino rey no hace nido: lleva su huevo sobre las patas, tapado con un pliegue de piel calientito.",
+    "Los polluelos de pingüino emperador nacen cubiertos de un plumón gris suavecito.",
+    "El 25 de abril es el Día Mundial del Pingüino.",
+    "Los pingüinos de Magallanes suelen volver al mismo nido cada año.",
+    "Los pingüinos barbijo duermen miles de microsiestas de pocos segundos al día.",
+    "Un pingüino emperador puede aguantar la respiración más de 20 minutos.",
+    "Los pingüinos emperador pueden bucear a más de 500 metros de profundidad."
+  ];
+
+  const $ = (s) => document.querySelector(s);
+
+  // ---------------- Fecha y hora ----------------
+  // Se usa la hora del servidor (no la del celular) para que no se pueda
+  // hacer trampa cambiando la fecha del teléfono.
+  const esLocal = ["localhost", "127.0.0.1", ""].includes(location.hostname);
+  let desfase = 0;
+  let fechaPrueba = null;
+  if (esLocal) {
+    const f = new URLSearchParams(location.search).get("fecha");
+    if (/^\d{4}-\d{2}-\d{2}$/.test(f || "")) fechaPrueba = f;
+  }
+
+  const zona = (() => {
+    try { return Intl.DateTimeFormat().resolvedOptions().timeZone || undefined; }
+    catch (e) { return undefined; }
+  })();
+
+  async function sincronizarHora() {
+    if (esLocal) return;
+    try {
+      const r = await fetch(location.pathname + "?hora=" + Date.now(), { method: "HEAD", cache: "no-store" });
+      const t = Date.parse(r.headers.get("date") || "");
+      if (!isNaN(t)) desfase = t - Date.now();
+    } catch (e) { /* sin internet: se usa la hora del celular */ }
+  }
+
+  function hoy() {
+    if (fechaPrueba) {
+      const [y, m, d] = fechaPrueba.split("-").map(Number);
+      return { y, m, d };
+    }
+    const p = {};
+    let partes;
+    try {
+      partes = new Intl.DateTimeFormat("en-US", { timeZone: zona, year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(new Date(Date.now() + desfase));
+    } catch (e) {
+      partes = new Intl.DateTimeFormat("en-US", { year: "numeric", month: "numeric", day: "numeric" })
+        .formatToParts(new Date(Date.now() + desfase));
+    }
+    partes.forEach((x) => { p[x.type] = x.value; });
+    return { y: +p.year, m: +p.month, d: +p.day };
+  }
+
+  function disponibles(h) {
+    if (h.y < AÑO || (h.y === AÑO && h.m < 12)) return 0;
+    if (h.y > AÑO) return TOTAL;
+    return Math.min(h.d, TOTAL);
+  }
+
+  function diasFaltan(h, n) {
+    return Math.round((Date.UTC(AÑO, 11, n) - Date.UTC(h.y, h.m - 1, h.d)) / 86400000);
+  }
+
+  // ---------------- Casillas abiertas ----------------
+  function leerAbiertos() {
+    try { return new Set(JSON.parse(localStorage.getItem(CLAVE) || "[]")); }
+    catch (e) { return new Set(); }
+  }
+  function guardarAbiertos() {
+    try { localStorage.setItem(CLAVE, JSON.stringify([...abiertos])); } catch (e) { /* nada */ }
+  }
+  const abiertos = leerAbiertos();
+
+  // ---------------- Pintar calendario ----------------
+  let disp = 0;
+  let hoyActual = hoy();
+
+  function svgUso(id, clase) {
+    return `<svg class="${clase}" aria-hidden="true"><use href="#${id}"/></svg>`;
+  }
+
+  function pintar() {
+    hoyActual = hoy();
+    disp = disponibles(hoyActual);
+    const esDiciembre = hoyActual.y === AÑO && hoyActual.m === 12;
+    const grid = $("#calendario");
+    grid.innerHTML = "";
+
+    ORDEN.forEach((n, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "casilla";
+      b.dataset.dia = n;
+      b.dataset.tono = i % 4;
+      b.style.setProperty("--i", i);
+
+      let estado;
+      if (n > disp) estado = "bloqueada";
+      else if (abiertos.has(n)) estado = "abierta";
+      else if (esDiciembre && n === hoyActual.d) estado = "hoy";
+      else estado = "nueva";
+      b.classList.add(estado);
+
+      let html = `<span class="numero">${n}</span>`;
+      if (estado === "bloqueada") html += svgUso("candado", "candado");
+      if (estado === "abierta") html += svgUso("pinguino", "mini-pingu");
+      b.innerHTML = html;
+
+      const etiquetas = { bloqueada: "bloqueada", abierta: "ya abierta", hoy: "¡se abre hoy!", nueva: "lista para abrir" };
+      b.setAttribute("aria-label", `Día ${n}, ${etiquetas[estado]}`);
+      b.addEventListener("click", () => tocar(n, b));
+      grid.appendChild(b);
+    });
+
+    pintarEstado(esDiciembre);
+  }
+
+  function pintarEstado(esDiciembre) {
+    const abiertasValidas = [...abiertos].filter((n) => n <= disp).length;
+    $("#contador").textContent = `${abiertasValidas} de ${TOTAL}`;
+    $("#barra").style.width = (abiertasValidas / TOTAL) * 100 + "%";
+
+    let txt;
+    if (disp === 0) {
+      const f = diasFaltan(hoyActual, 1);
+      txt = f === 1 ? "🎁 ¡Mañana se abre la primera casilla!" : `❄️ Faltan ${f} días para abrir la primera casilla`;
+    } else if (esDiciembre && hoyActual.d <= TOTAL) {
+      const d = hoyActual.d;
+      if (d === TOTAL) {
+        txt = abiertos.has(TOTAL) ? "🎄 ¡Feliz Nochebuena! Ya abriste todo" : "🎄 ¡Último día! Tu casilla 24 te espera";
+      } else {
+        txt = abiertos.has(d) ? "🐧 Vuelve mañana por tu siguiente sorpresa" : `💌 Hoy es ${d} de diciembre: ¡tienes una sorpresa nueva!`;
+      }
+    } else {
+      txt = "🎄 ¡Feliz Navidad! Todas las casillas están abiertas";
+    }
+    $("#estado").textContent = txt;
+  }
+
+  // ---------------- Tocar casilla ----------------
+  const PACIENCIA = ["¡Paciencia! 🐧", "Nada de trampas 👀", "Todavía no se puede 🙈", "Ya casi… ❄️"];
+
+  function tocar(n, boton) {
+    if (n > disp) {
+      boton.classList.remove("temblar");
+      void boton.offsetWidth;
+      boton.classList.add("temblar");
+      const f = diasFaltan(hoyActual, n);
+      const frase = PACIENCIA[n % PACIENCIA.length];
+      aviso(f === 1 ? `Esta se abre mañana. ${frase}` : `Faltan ${f} días para esta. ${frase}`);
+      return;
+    }
+    abrir(n);
+  }
+
+  let temporizadorAviso;
+  function aviso(texto) {
+    const t = $("#toast");
+    t.textContent = texto;
+    t.classList.add("visible");
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => t.classList.remove("visible"), 2600);
+  }
+
+  // ---------------- Modal ----------------
+  const modal = $("#modal");
+  let diaAbierto = null;
+
+  function lista(valor) {
+    if (!valor) return [];
+    return Array.isArray(valor) ? valor.filter(Boolean) : [valor];
+  }
+
+  function armarCarta(n) {
+    const d = C.dias[n - 1] || {};
+    const carta = $("#carta");
+    carta.innerHTML = "";
+
+    const fecha = document.createElement("p");
+    fecha.className = "fecha";
+    fecha.textContent = `${n} de diciembre`;
+    carta.appendChild(fecha);
+
+    const h2 = document.createElement("h2");
+    h2.textContent = d.titulo || `Día ${n}`;
+    carta.appendChild(h2);
+
+    if (d.carta) {
+      const texto = document.createElement("div");
+      texto.className = "texto";
+      String(d.carta).trim().split(/\n\s*\n/).forEach((parrafo) => {
+        const p = document.createElement("p");
+        parrafo.split("\n").forEach((linea, i) => {
+          if (i) p.appendChild(document.createElement("br"));
+          p.appendChild(document.createTextNode(linea.trim()));
+        });
+        texto.appendChild(p);
+      });
+      carta.appendChild(texto);
+    }
+
+    const pies = lista(d.pieDeFoto);
+    lista(d.foto).forEach((src, i) => {
+      const fig = document.createElement("figure");
+      fig.className = "foto";
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = pies[i] || `Foto del día ${n}`;
+      img.loading = "lazy";
+      img.addEventListener("error", () => fig.remove());
+      fig.appendChild(img);
+      if (pies[i]) {
+        const cap = document.createElement("figcaption");
+        cap.textContent = pies[i];
+        fig.appendChild(cap);
+      }
+      carta.appendChild(fig);
+    });
+
+    lista(d.audio).forEach((src) => {
+      const caja = document.createElement("div");
+      caja.className = "voz";
+      const p = document.createElement("p");
+      p.textContent = "🎧 Un mensaje de voz para ti";
+      const audio = document.createElement("audio");
+      audio.controls = true;
+      audio.preload = "metadata";
+      audio.src = src;
+      caja.append(p, audio);
+      carta.appendChild(caja);
+    });
+
+    if (C.de) {
+      const firma = document.createElement("p");
+      firma.className = "firma";
+      firma.textContent = `Con amor, ${C.de}`;
+      carta.appendChild(firma);
+    }
+
+    const dato = document.createElement("div");
+    dato.className = "dato";
+    dato.innerHTML = svgUso("pinguino", "");
+    const txt = document.createElement("span");
+    txt.innerHTML = "<b>Dato pingüino:</b> ";
+    txt.appendChild(document.createTextNode(DATOS[n - 1]));
+    dato.appendChild(txt);
+    carta.appendChild(dato);
+  }
+
+  function abrir(n) {
+    diaAbierto = n;
+    armarCarta(n);
+    $("#sobre-num").textContent = n;
+    modal.classList.remove("abriendo", "mostrar-carta");
+    if (abiertos.has(n)) modal.classList.add("mostrar-carta");
+    modal.hidden = false;
+    document.body.classList.add("sin-scroll");
+    modal.scrollTop = 0;
+    requestAnimationFrame(() => modal.classList.add("visible"));
+    setTimeout(() => (abiertos.has(n) ? $(".cerrar") : $("#sobre")).focus({ preventScroll: true }), 50);
+  }
+
+  $("#sobre").addEventListener("click", () => {
+    if (modal.classList.contains("abriendo")) return;
+    modal.classList.add("abriendo");
+    lluviaCorazones(diaAbierto === TOTAL ? 60 : 24);
+    setTimeout(() => {
+      modal.classList.add("mostrar-carta");
+      abiertos.add(diaAbierto);
+      guardarAbiertos();
+      pintar();
+    }, 950);
+  });
+
+  function cerrar() {
+    if (modal.hidden) return;
+    modal.querySelectorAll("audio").forEach((a) => a.pause());
+    modal.classList.remove("visible");
+    document.body.classList.remove("sin-scroll");
+    setTimeout(() => { modal.hidden = true; }, 250);
+    const b = document.querySelector(`.casilla[data-dia="${diaAbierto}"]`);
+    if (b) b.focus({ preventScroll: true });
+  }
+  modal.querySelectorAll("[data-cerrar]").forEach((el) => el.addEventListener("click", cerrar));
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
+
+  // ---------------- Efectos ----------------
+  const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function lluviaCorazones(cuantos) {
+    if (movimientoReducido) return;
+    const simbolos = ["💗", "💙", "❄️", "🐧", "✨", "💌"];
+    for (let i = 0; i < cuantos; i++) {
+      const s = document.createElement("span");
+      s.className = "corazon";
+      s.textContent = simbolos[i % simbolos.length];
+      s.style.left = Math.random() * 100 + "vw";
+      s.style.fontSize = 16 + Math.random() * 22 + "px";
+      s.style.animationDuration = 2.4 + Math.random() * 2.4 + "s";
+      s.style.animationDelay = Math.random() * 0.8 + "s";
+      s.style.setProperty("--giro", (Math.random() * 120 - 60) + "deg");
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 6000);
+    }
+  }
+
+  function nieve() {
+    const c = $("#nieve");
+    if (movimientoReducido || !c.getContext) return;
+    const ctx = c.getContext("2d");
+    let w, h, copos;
+    function medir() {
+      const r = Math.min(window.devicePixelRatio || 1, 2);
+      w = c.width = innerWidth * r;
+      h = c.height = innerHeight * r;
+      const cantidad = Math.round(Math.min(90, innerWidth / 8));
+      copos = Array.from({ length: cantidad }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: (Math.random() * 2.2 + 0.8) * r,
+        v: (Math.random() * 0.6 + 0.3) * r,
+        o: Math.random() * Math.PI * 2
+      }));
+    }
+    function paso() {
+      ctx.clearRect(0, 0, w, h);
+      ctx.fillStyle = "rgba(255,255,255,.8)";
+      for (const p of copos) {
+        p.y += p.v;
+        p.o += 0.01;
+        p.x += Math.sin(p.o) * 0.4;
+        if (p.y > h + 5) { p.y = -5; p.x = Math.random() * w; }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(paso);
+    }
+    medir();
+    addEventListener("resize", medir);
+    requestAnimationFrame(paso);
+  }
+
+  // ---------------- Inicio ----------------
+  $("#para").textContent = C.para || "ti";
+  $("#de").textContent = C.de || "alguien que te quiere";
+  $("#bienvenida").textContent = C.bienvenida || "";
+  if (C.para) document.title = `Adviento para ${C.para} 🐧`;
+
+  pintar();
+  nieve();
+  sincronizarHora().then(pintar);
+
+  // A medianoche se desbloquea la nueva casilla sin recargar
+  setInterval(() => {
+    const antes = disp;
+    const ahora = disponibles(hoy());
+    if (ahora !== antes) pintar();
+  }, 20000);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) sincronizarHora().then(pintar);
+  });
+})();
