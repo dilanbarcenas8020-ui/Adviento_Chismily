@@ -22,7 +22,7 @@ window.CALENDARIO = {
   año: 2026,
   para: "Chismily",
   de: "tu pingüino",
-  bienvenida: "Cada día de diciembre se abre una casilla con algo que preparé para ti. Solo puedes abrir la de hoy y las anteriores… ¡nada de trampas! 🐧",
+  bienvenida: "Hola, amorcito. Cada día de diciembre te puse una cosilla. Espero te guste, y conste: aunque intentes adelantarte, no podrás, pequeña pibble. 🐧",
 
   dias: [
     // ---------------- Día 1 ----------------
