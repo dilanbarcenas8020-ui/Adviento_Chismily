@@ -87,7 +87,7 @@ Toma en cuenta que mi amor hacia ti es incondicional, pero puedo decirte varias 
     {
       titulo: "¡Felices 10 meses, mi amorcito! 💗",
       carta: null,
-      regalo: "Un cosito de elf del color que quieras 💖",
+      regalo: "Elige un cosito de Sephora 🛍️",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -313,7 +313,7 @@ Así que ya sabes: donde estés, ahí llego. A huevo, mi pa 💨🐧`,
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
-      regalo: "Elige un cosito de Sephora 🛍️",
+      regalo: "Un cosito de elf del color que quieras 💖",
       foto: null,
       pieDeFoto: null,
       audio: null,
