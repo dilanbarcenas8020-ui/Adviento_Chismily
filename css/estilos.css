@@ -449,6 +449,56 @@ h1 span { color: var(--rosa); }
 }
 .carta .dato svg { flex: none; width: 28px; height: 34px; }
 
+/* Vale de regalo */
+.carta .vale {
+  position: relative;
+  margin: 18px 0 10px;
+  padding: 18px 18px 14px;
+  text-align: center;
+  border: 3px dashed var(--rojo);
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 0 50%, var(--papel) 11px, transparent 12px),
+    radial-gradient(circle at 100% 50%, var(--papel) 11px, transparent 12px),
+    linear-gradient(160deg, #fff0f4, #ffd6e0);
+}
+.carta .vale p { margin: 0; }
+.carta .vale-etiqueta {
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--rojo-2);
+}
+.carta .vale-nombre {
+  margin: 4px 0 !important;
+  font-family: "Caveat", cursive;
+  font-weight: 700;
+  font-size: 2.3rem;
+  line-height: 1.05;
+  color: var(--noche);
+}
+.carta .vale-detalle { font-size: .95rem; color: #5b4a5e; }
+.carta .vale-pie {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 10px !important;
+  font-size: .8rem;
+  font-weight: 500;
+  color: #8a5a68;
+}
+.carta .vale-pingu { width: 18px; height: 22px; }
+.carta .vale-nota {
+  margin: 0 0 6px;
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--rojo-2);
+}
+
 /* Lluvia de corazones */
 .corazon {
   position: fixed;

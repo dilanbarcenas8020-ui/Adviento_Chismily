@@ -12,6 +12,9 @@
 //    pieDeFoto: un texto debajo de la foto (o una lista si hay varias).
 //    audio:     la ruta de un mensaje de voz dentro de la carpeta "audios".
 //               Ejemplo:  audio: "audios/dia01.mp3"
+//    regalo:    un vale de regalo. Ejemplo:  regalo: "Un heladito 🍦"
+//    detalleRegalo: texto chiquito debajo del regalo (opcional).
+//    notaRegalo:    para cambiar la frase de "sin pena" de ese vale (opcional).
 //
 //  Si algo no lo vas a usar, déjalo en null o bórralo.
 //  Cuidado: cada texto va entre comillas invertidas `así` y cada día
@@ -45,8 +48,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 3 ----------------
     {
-      titulo: "Día 3",
-      carta: `Aquí va tu carta del día 3 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un heladito 🍦",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -81,8 +85,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 7 ----------------
     {
-      titulo: "Día 7",
-      carta: `Aquí va tu carta del día 7 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un blush, el que tú quieras 💄",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -117,8 +122,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 11 ----------------
     {
-      titulo: "Día 11",
-      carta: `Aquí va tu carta del día 11 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Unas buenas peelers ✨",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -153,8 +159,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 15 ----------------
     {
-      titulo: "Día 15",
-      carta: `Aquí va tu carta del día 15 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un cosito de elf del color que quieras 💖",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -189,8 +196,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 19 ----------------
     {
-      titulo: "Día 19",
-      carta: `Aquí va tu carta del día 19 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un slimesote 🫧",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -234,8 +242,10 @@ window.CALENDARIO = {
 
     // ---------------- Día 24 ----------------
     {
-      titulo: "Día 24",
-      carta: `Aquí va tu carta del día 24 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un penpensito 🐧",
+      detalleRegalo: "Tu propio peluchito de pingüino para apapachar",
       foto: null,
       pieDeFoto: null,
       audio: null,

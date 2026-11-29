@@ -288,6 +288,43 @@
       carta.appendChild(caja);
     });
 
+    if (d.regalo) {
+      const notas = [
+        "Canjéalo cuando quieras, ¿eh? Y sin pena, guapa, que ya sé cómo eres 👀",
+        "Me lo cobras cuando se te antoje, mi amor. Sin pena ehhh, que ya sé cómo eres 😏",
+        "No caduca, papita. Y sin pena ehhh, guapa, que ya te conozco 🙈",
+        "Cuando quieras me lo pides, chirris. Y sin pena ehhh, que ya sé cómo eres 😌",
+        "A wilson que te lo cumplo. Pídemelo cuando quieras y sin pena ehhh, guapa 👀",
+        "Canjéalo cuando quieras, mi vida. Sin pena ehhh, guapa, que ya sé cómo eres 💗"
+      ];
+      const conRegalo = C.dias.map((x, i) => (x && x.regalo ? i + 1 : 0)).filter(Boolean);
+      const idx = Math.max(0, conRegalo.indexOf(n));
+
+      const v = document.createElement("div");
+      v.className = "vale";
+      v.innerHTML = '<p class="vale-etiqueta">🎁 Vale por</p>';
+      const nombre = document.createElement("p");
+      nombre.className = "vale-nombre";
+      nombre.textContent = d.regalo;
+      v.appendChild(nombre);
+      if (d.detalleRegalo) {
+        const det = document.createElement("p");
+        det.className = "vale-detalle";
+        det.textContent = d.detalleRegalo;
+        v.appendChild(det);
+      }
+      const pie = document.createElement("p");
+      pie.className = "vale-pie";
+      pie.innerHTML = "Válido cuando tú quieras · No caduca " + svgUso("pinguino", "vale-pingu");
+      v.appendChild(pie);
+      carta.appendChild(v);
+
+      const nota = document.createElement("p");
+      nota.className = "vale-nota";
+      nota.textContent = d.notaRegalo || notas[idx % notas.length];
+      carta.appendChild(nota);
+    }
+
     if (C.de) {
       const firma = document.createElement("p");
       firma.className = "firma";
