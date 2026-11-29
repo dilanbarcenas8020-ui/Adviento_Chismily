@@ -123,9 +123,9 @@ fue jugando en una reta,
 y desde ese día, la neta,
 ya no supe ni de mí.
 
-Tirabas de tres bien segura,
-botabas el balón bien pro,
-y mi corazón, con locura,
+Tirabas de tres acá bien acá,
+repartíamos el queso bien pro,
+y mi corazón, sin pensarlo más,
 encestó y ahí se quedó.
 
 Y yo, pingüino medio chueco,
@@ -134,8 +134,8 @@ me quedé ahí todo quieto,
 pensando: "a esa la quiero pa' mí".
 
 Dicen que así ligan los pingüinos:
-le regalan a su chava una piedrita;
-yo cambié balones y caminos
+le regalan a su pingüina una piedrita;
+yo cambié pases y caminos
 pa' llegar contigo, mi pibblecita.
 
 Entre miles de pingüinos gritando
@@ -145,13 +145,13 @@ porque es mi sonido favorito.
 
 Y cuando el frío se ponga pesado,
 hacemos bolita como ellos:
-yo a tu ladito, bien apapachado,
+yo a tu ladito, bien acurrucado,
 como pingüinos, pero más bellos.
 
 Porque un pingüino, cuando ama,
 regresa siempre con su compañera;
 y yo, desde aquella reta, sin drama,
-te escojo a ti la vida entera.
+sin pedros te escojo la vida entera.
 
 Así que ya sabes, mi vida bonita:
 este pingüino es nomás tuyo,
