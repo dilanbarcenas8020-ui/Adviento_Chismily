@@ -47,15 +47,6 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
 
     // ---------------- Día 2 ----------------
     {
-      titulo: "Día 2",
-      carta: `Aquí va tu carta del día 2 💌`,
-      foto: null,
-      pieDeFoto: null,
-      audio: null,
-    },
-
-    // ---------------- Día 3 ----------------
-    {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
       regalo: "Un cosito de elf del color que quieras 💖",
@@ -64,16 +55,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 4 ----------------
+    // ---------------- Día 3 ----------------
     {
-      titulo: "Día 4",
-      carta: `Aquí va tu carta del día 4 💌`,
+      titulo: "Día 3",
+      carta: `Aquí va tu carta del día 3 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 5 ----------------
+    // ---------------- Día 4 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -84,16 +75,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 6 ----------------
+    // ---------------- Día 5 ----------------
     {
-      titulo: "Día 6",
-      carta: `Aquí va tu carta del día 6 💌`,
+      titulo: "Día 5",
+      carta: `Aquí va tu carta del día 5 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 7 ----------------
+    // ---------------- Día 6 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -103,16 +94,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 8 ----------------
+    // ---------------- Día 7 ----------------
     {
-      titulo: "Día 8",
-      carta: `Aquí va tu carta del día 8 💌`,
+      titulo: "Día 7",
+      carta: `Aquí va tu carta del día 7 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 9 ----------------
+    // ---------------- Día 8 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -123,16 +114,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 10 ----------------
+    // ---------------- Día 9 ----------------
     {
-      titulo: "Día 10",
-      carta: `Aquí va tu carta del día 10 💌`,
+      titulo: "Día 9",
+      carta: `Aquí va tu carta del día 9 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 11 ----------------
+    // ---------------- Día 10 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -144,16 +135,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 12 ----------------
+    // ---------------- Día 11 ----------------
     {
-      titulo: "Día 12",
-      carta: `Aquí va tu carta del día 12 💌`,
+      titulo: "Día 11",
+      carta: `Aquí va tu carta del día 11 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 13 ----------------
+    // ---------------- Día 12 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -164,16 +155,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 14 ----------------
+    // ---------------- Día 13 ----------------
     {
-      titulo: "Día 14",
-      carta: `Aquí va tu carta del día 14 💌`,
+      titulo: "Día 13",
+      carta: `Aquí va tu carta del día 13 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 15 ----------------
+    // ---------------- Día 14 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -183,16 +174,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 16 ----------------
+    // ---------------- Día 15 ----------------
     {
-      titulo: "Día 16",
-      carta: `Aquí va tu carta del día 16 💌`,
+      titulo: "Día 15",
+      carta: `Aquí va tu carta del día 15 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 17 ----------------
+    // ---------------- Día 16 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -204,16 +195,16 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
-    // ---------------- Día 18 ----------------
+    // ---------------- Día 17 ----------------
     {
-      titulo: "Día 18",
-      carta: `Aquí va tu carta del día 18 💌`,
+      titulo: "Día 17",
+      carta: `Aquí va tu carta del día 17 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
     },
 
-    // ---------------- Día 19 ----------------
+    // ---------------- Día 18 ----------------
     {
       titulo: "¡Te ganaste un regalito! 🎁",
       carta: null,
@@ -224,10 +215,21 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
       audio: null,
     },
 
+    // ---------------- Día 19 ----------------
+    {
+      titulo: "Día 19",
+      carta: `Aquí va tu carta del día 19 💌`,
+      foto: null,
+      pieDeFoto: null,
+      audio: null,
+    },
+
     // ---------------- Día 20 ----------------
     {
-      titulo: "Día 20",
-      carta: `Aquí va tu carta del día 20 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Una bufanda pro 🧣",
+      escogidoPorMi: true,
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -235,10 +237,8 @@ Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas
 
     // ---------------- Día 21 ----------------
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
-      carta: null,
-      regalo: "Una bufanda pro 🧣",
-      escogidoPorMi: true,
+      titulo: "Día 21",
+      carta: `Aquí va tu carta del día 21 💌`,
       foto: null,
       pieDeFoto: null,
       audio: null,
