@@ -37,9 +37,9 @@ window.CALENDARIO = {
       carta: `Te dedico esta canción, mi pibblecita, para iniciar al gobierno 🫡`,
       cancion: "https://youtu.be/Ne7KwLfIkrY",
       tituloCancion: "Diciembre · Eslabón Armado",
-      notaCancion: `Esta canción es de nosotros porque diciembre siempre me va a saber a ti. Contigo hasta el frío se siente bonito, y no hay heladio que me gane si te tengo cerquita.
+      notaCancion: `Esta canción es de nosotros porque diciembre siempre me va a saber a ti, por ser el mes de nuestra primera cita. Contigo hasta el frío se siente bonito, y no hay frío que sienta si estoy contigo ahhhh JAJAJA.
 
-Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas, una por día, para que nunca se te olvide lo mucho que te quiero. 🌙🐧`,
+Si por mí fuera, te bajaba la luna… pero por ahora empiezo con 24 sorpresitas, una por día, para que nunca se te olvide lo mucho que te amo. 🌙🐧`,
       foto: null,
       pieDeFoto: null,
       audio: null,
