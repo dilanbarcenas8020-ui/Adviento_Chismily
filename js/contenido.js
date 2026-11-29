@@ -35,7 +35,7 @@ window.CALENDARIO = {
     {
       titulo: "Nuestra canción de diciembre 🎶",
       carta: `Te dedico esta canción, mi pibblecita, para iniciar al gobierno 🫡`,
-      cancion: null,   // ← aquí va el link de YouTube o Spotify de "Diciembre"
+      cancion: "https://youtu.be/Ne7KwLfIkrY",
       tituloCancion: "Diciembre · Eslabón Armado",
       notaCancion: `Esta canción es de nosotros porque diciembre siempre me va a saber a ti. Contigo hasta el frío se siente bonito, y no hay heladio que me gane si te tengo cerquita.
 
