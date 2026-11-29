@@ -104,8 +104,9 @@ window.CALENDARIO = {
 
     // ---------------- Día 9 ----------------
     {
-      titulo: "Día 9",
-      carta: `Aquí va tu carta del día 9 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Un poderoso llaverito que escogí para ti 🔑",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -178,8 +179,10 @@ window.CALENDARIO = {
 
     // ---------------- Día 17 ----------------
     {
-      titulo: "Día 17",
-      carta: `Aquí va tu carta del día 17 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Unas poderosas calcetitas que escogí para ti 🧦",
+      notaRegalo: "Para tus patitas de pingüino. Sin pena ehhh, guapa, que ya sé cómo eres 🐧",
       foto: null,
       pieDeFoto: null,
       audio: null,
@@ -224,8 +227,10 @@ window.CALENDARIO = {
 
     // ---------------- Día 22 ----------------
     {
-      titulo: "Día 22",
-      carta: `Aquí va tu carta del día 22 💌`,
+      titulo: "¡Te ganaste un regalito! 🎁",
+      carta: null,
+      regalo: "Unos poderosos guantes que escogí para ti 🧤",
+      notaRegalo: "Para que no pases heladio. Pídemelos cuando quieras y sin pena ehhh, guapa 🥶",
       foto: null,
       pieDeFoto: null,
       audio: null,

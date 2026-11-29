@@ -295,7 +295,10 @@
         "No caduca, papita. Y sin pena ehhh, guapa, que ya te conozco 🙈",
         "Cuando quieras me lo pides, chirris. Y sin pena ehhh, que ya sé cómo eres 😌",
         "A wilson que te lo cumplo. Pídemelo cuando quieras y sin pena ehhh, guapa 👀",
-        "Canjéalo cuando quieras, mi vida. Sin pena ehhh, guapa, que ya sé cómo eres 💗"
+        "Canjéalo cuando quieras, mi vida. Sin pena ehhh, guapa, que ya sé cómo eres 💗",
+        "Ándale, cóbramelo cuando quieras, emigoat. Y sin pena ehhh, que ya sé cómo eres 😎",
+        "Irala, ya tiene otro regalito. Pídelo cuando quieras y sin pena ehhh, Chismily 👀",
+        "Es tuyo cuando quieras, fresayanne. Sin pena ehhh, guapa, que ya te conozco 🍓"
       ];
       const conRegalo = C.dias.map((x, i) => (x && x.regalo ? i + 1 : 0)).filter(Boolean);
       const idx = Math.max(0, conRegalo.indexOf(n));
