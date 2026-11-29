@@ -269,7 +269,7 @@
       const url = String(d.cancion);
       let src = null, tipo = null;
       let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/))([\w-]{11})/);
-      if (m) { src = `https://www.youtube-nocookie.com/embed/${m[1]}?rel=0`; tipo = "youtube"; }
+      if (m) { src = `https://www.youtube.com/embed/${m[1]}?rel=0&playsinline=1`; tipo = "youtube"; }
       m = url.match(/open\.spotify\.com\/(?:intl-[a-z]+\/)?track\/([A-Za-z0-9]+)/);
       if (m) { src = `https://open.spotify.com/embed/track/${m[1]}`; tipo = "spotify"; }
       if (src) {
@@ -283,7 +283,14 @@
         f.title = d.tituloCancion || "Canción";
         f.allow = "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
         f.allowFullscreen = true;
-        caja.append(t, f);
+        f.referrerPolicy = "strict-origin-when-cross-origin";
+        const abrir = document.createElement("a");
+        abrir.className = "abrir-cancion";
+        abrir.href = url;
+        abrir.target = "_blank";
+        abrir.rel = "noopener";
+        abrir.textContent = tipo === "youtube" ? "▶ Abrir en YouTube" : "▶ Abrir en Spotify";
+        caja.append(t, f, abrir);
         carta.appendChild(caja);
       }
     }

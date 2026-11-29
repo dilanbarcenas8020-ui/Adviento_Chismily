@@ -438,6 +438,17 @@ h1 span { color: var(--rosa); }
 .carta .cancion iframe { display: block; width: 100%; border: 0; border-radius: 12px; }
 .carta .cancion.youtube iframe { aspect-ratio: 16 / 9; height: auto; }
 .carta .cancion.spotify iframe { height: 152px; }
+.carta .abrir-cancion {
+  display: block;
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  text-align: center;
+  font-weight: 600;
+  text-decoration: none;
+  color: #ffffff;
+  background: var(--rojo);
+}
 .carta .nota-cancion {
   margin-top: 6px;
   padding: 14px 16px 4px;
