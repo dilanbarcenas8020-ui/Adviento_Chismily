@@ -292,7 +292,7 @@ Para tener poco tiempo para el disfraz, la verdad la rifamos muy bien, amor. Sí
 
     // ---------------- Día 19 ----------------
     {
-      titulo: "Una más para que la cantes 🎶",
+      titulo: "Y otra más, ¿por qué no, mi amor? 🎧",
       carta: `Te dedico esta canción, mi amor, porque así me tienes 😘`,
       cancion: "https://youtu.be/-6_HDXEhNO0",
       tituloCancion: "Desvelado · Bobby Pulido",
