@@ -272,10 +272,19 @@ Para tener poco tiempo para el disfraz, la verdad la rifamos muy bien, amor. Sí
 
     // ---------------- Día 17 ----------------
     {
-      titulo: "Día 17",
-      carta: `Aquí va tu carta del día 17 💌`,
-      foto: null,
-      pieDeFoto: null,
+      titulo: "ICE BLUE 🧊",
+      fotoArriba: true,
+      carta: `Pibbla, sé que no nos hemos visto durante muchísimo tiempo, y neta lo que más quiero es poder verte y recordar lo buenos y pros que somos con nuestros ice blue 🧊
+
+Quiero poder ver tus ojitos en 4K, de cerquita y no nomás por la pantalla del cel. Espero que podamos vernos lo más pronto posible para poder abrazarte bien fuerte y estar contigo, aunque sea un ratito.
+
+Porque aunque hablemos siempre y estemos en contacto todo el día, siento que me haces falta: necesito verte y estar cerca de ti. Los mensajes y las llamadas están bien bonitos, pero nada le gana a tenerte enfrente.
+
+Pero que te quede claro: jamás dejaré de amarte a pesar de las circunstancias, y siempre te voy a apoyar en todo, mi amor. La distancia es de ratito; lo nuestro no.
+
+Así que aguántame tantito, que ya falta menos. Te amo muchísimo, mi ice blue ❤️🧊🐧`,
+      foto: "fotos/dia17.jpg",
+      pieDeFoto: "Los más pros con nuestros ice blue 🧊",
       audio: null,
     },
 
