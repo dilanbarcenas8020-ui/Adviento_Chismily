@@ -326,17 +326,17 @@ Así que aguántame tantito, que ya falta menos. Te amo muchísimo, mi ice blue 
     {
       titulo: "Mi foto favorita del mundo ❤️🐧",
       fotoArriba: true,
-      carta: `Claro que tengo varias fotos favoritas de nosotros, pero esta es otra cosa: esta no es mi favorita nuestra, es mi foto favorita en general, de todo el mundo mundial JAJAJA.
+      carta: `Claro que tengo varias fotos favoritas de nosotros, pero esta es otro pedooo. Esta no es mi favorita nuestra, es mi foto favorita en general, de todo toño JAJAJA.
 
 Supongo que es por el hecho de que en ella está la persona que más amo en el mundo, la cual eres tú, mi amor, mi vida, mi pibblita bonita.
 
-Y encima sales con un cachito de nuestro ecosistema pingüinal, como le dijiste JAJAJA. Ahí estás con los penpens, con Prius y con Pendy, y no sé, siento que es algo bien bonito de ver, porque me imagino que los estoy viendo a todos juntos 🐧
+Y encima sales con un cachito de nuestro ecosistema pingüinal, como le dijiste JAJAJA. Ahí estás con los penpens, con Prius y con Pendy, y no sé, siento que es algo bien bonito de ver, porque me imagino que los estoy viendo a todos juntos, junto a los que tengo acá 👻
 
-Cada vez que la veo me sacas una sonrisa, neta. Sales bien bonita, con tu sonrisita y abrazando a todos como si los estuvieras cuidando como la pingüina mayor.
+Cada vez que la veo me pongo feliz, neta. Sales bien bonita, con tu sonrisita y abrazando a todos como si los estuvieras cuidando como la pingüina mayor.
 
 Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️🐧`,
       foto: "fotos/dia21.jpg",
-      pieDeFoto: "Tú y nuestro ecosistema pingüinal 🐧",
+      pieDeFoto: "Mi pingüina mayor y nuestro ecosistema pingüinal 🐧",
       audio: null,
     },
 
