@@ -352,8 +352,23 @@ Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️�
 
     // ---------------- Día 23 ----------------
     {
-      titulo: "Día 23",
-      carta: `Aquí va tu carta del día 23 💌`,
+      titulo: "Mi última palabra de adviento ❄️",
+      especial: true,
+      cinta: "✨ Última carta del adviento ✨",
+      insignia: "Feliz Navidad, guapa 🎄",
+      carta: `Quedó bueno mi título, ¿no, amor? JAJAJA.
+
+Bueno, ya siguiendo: me encantó poder hacerte este detalle, aunque sea digital. Espero que te haya gustado todo lo que hice junto con los regalitos, aunque todavía falta lo que puedes canjear tú, ehhh, mi amor 😏😉. Solo que sí, te adelanté el penpen por prevención JAJAJA. Espero que te haya gustado todo.
+
+La neta ya extrañaba muchísimo verte y estar contigo, y me encantó pasar el día juntos. Fue de esos días que se pasan volando y que quisiera repetir una y otra vez. Después de tanto tiempo, tenerte enfrente, abrazarte y ver tus ojitos de cerquita fue lo mejor del mundo.
+
+Te amo, mi vida, y te deseo una súper feliz Navidad, guapa. Que todo te salga súper bien. La neta te pediría a ti de regalo de Navidad, pero no debo ser tan avaricioso, porque imagínate: luego dirán que por qué no estuviste en Navidad, pero pues ya sabes, gajes del oficio JAJAJA.
+
+Esperaré con ansias verte de nuevo antes de que acabe el año, pero mientras tanto te digo que me encantó lo que hiciste por mí. Es lo mejor que he podido recibir; me encantó como no tienes idea. Eres la mejor del mundo, mi amor.
+
+Gracias por cada día de este diciembre, por cada sonrisa que me sacas aunque estemos lejos y por quererme como me quieres. Este fue nuestro primer adviento y ojalá sea el primero de muchos más, mi pibblita.
+
+Te amo ❤️🐧`,
       foto: null,
       pieDeFoto: null,
       audio: null,
