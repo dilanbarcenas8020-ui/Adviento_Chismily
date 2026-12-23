@@ -45,7 +45,7 @@ window.CALENDARIO = {
     // La foto del 22 se parte en dos: yo en la mitad de la 23 y tú en la de la 24
     foto: "fotos/22-diciembre.jpg",
     pieFoto: "Tú y yo · 22 de diciembre 📸",
-    faltaRegalo: "Aquí falta alguien muy guapa 👀… tu otra mitad está en tu regalo final 🎁",
+    faltaRegalo: "Aquí falta alguien muy bonita y tierna 👀… tu otra mitad está en la parte dos, en mi perfil de TikTok (solo referencia, ehh JAJAJA, no es lit) 🎁",
     faltaCarta: "Aquí falta alguien 👀… tu otra mitad está en tu última carta 💌",
     botonRegalo: "Ir por la otra mitad 🎁",
     botonCarta: "Ir por la otra mitad 💌",
@@ -398,10 +398,10 @@ Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️�
         src: "fotos/22-diciembre.jpg",
         despuesDelParrafo: 3,
         pie: "22 de diciembre 🐧❤️",
-        instruccion: "Esta foto todavía no se revela… sacúdela como polaroid 📸",
+        instruccion: "Esta foto todavía no se revela… sacúdela como mi corazón cuando me abrazas JAJAJA, me pashe 📸",
         pista: "(tócala para sacudirla)",
         pasos: ["Sigue sacudiendo… 📸", "Ya se ve algo 👀", "¡Una más, mi amor!"],
-        nota: "Nuestra foto favorita del 22, o eso creo yo JAJAJA. Ahí estamos los dos bajo el cielo de noche: tú guapísima, como siempre, y yo bien feliz de tenerte a ladito ❤️🐧"
+        nota: "Nuestra foto favorita del 22, o eso diría yo jejeje. Ahí estamos los dos bajo el cielo de noche. Tú guapísima, como siempre, y yo bien sonriendo de tenerte a mi ladito ❤️🐧"
       },
       cinta: "✨ Última carta del adviento ✨",
       insignia: "Feliz Navidad, guapa 🎄",
