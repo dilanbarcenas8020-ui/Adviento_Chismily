@@ -22,6 +22,10 @@
 //    escogidoPorMi: true si el regalo ya lo escogiste tú (ella no lo elige).
 //    granFinal: true solo en el día 24 (caja que explota, foquitos, resumen,
 //               declaración y TE AMO gigante). Sus textos están en ese día.
+//    cartaFinal: true en el día 23 (sobre con sello que se rompe, escena de
+//               pingüinos, fotitos y la mitad del corazón).
+//    corazonFinal (abajo de "bienvenida"): textos del corazón que se arma
+//               con las dos casillas finales.
 //
 //  Si algo no lo vas a usar, déjalo en null o bórralo.
 //  Cuidado: cada texto va entre comillas invertidas `así` y cada día
@@ -33,6 +37,18 @@ window.CALENDARIO = {
   para: "Chismily",
   de: "Piru",
   bienvenida: "Hola, amorcito. Cada día de diciembre te puse una cosilla. Espero te guste, y conste: aunque intentes adelantarte, no podrás, pequeña pibble. 🐧",
+
+  // Las casillas 23 y 24 guardan cada una la mitad de un corazón
+  corazonFinal: {
+    titulo: "Las dos mitades 💞",
+    explica: "Tu última carta y tu regalo final se abren juntos, y cada uno guarda una mitad de este corazón.",
+    faltaRegalo: "Te falta la otra mitad, mi amor… está en tu regalo final 🎁",
+    faltaCarta: "Te falta la otra mitad, mi amor… está en tu última carta 💌",
+    botonRegalo: "Ir por la otra mitad 🎁",
+    botonCarta: "Ir por la otra mitad 💌",
+    completo: "¡Corazón completo! Así como tú y yo, mi amor ❤️🐧",
+    pista: "(tócalo 💓)"
+  },
 
   dias: [
     // ---------------- Día 1 ----------------
@@ -357,6 +373,20 @@ Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️�
       titulo: "Mi última palabra de adviento ❄️",
       abreDia: 24, // se abre junto con el 24
       especial: true,
+      cartaFinal: true,
+      parte: "Parte 1 de 2",
+      escena: {
+        // Lo que dicen los pingüinos cuando los toca: [lo que digo yo, lo que respondes tú]
+        frases: [
+          ["Es la última carta, mi amor 🥹", "🥺"],
+          ["Feliz Navidad, guapa 🎄", "🎄✨"],
+          ["Ya te extrañaba muchísimo", "🫂"],
+          ["Primer adviento juntos 🐧", "💗"],
+          ["Eres la mejor del mundo", "🙈"],
+          ["Te amo, mi pibblita ❤️", "❤️"]
+        ]
+      },
+      recuerdos: "Nuestro diciembre en fotitos 📸",
       cinta: "✨ Última carta del adviento ✨",
       insignia: "Feliz Navidad, guapa 🎄",
       carta: `Quedó bueno mi título, ¿no, amor? JAJAJA.
@@ -382,6 +412,7 @@ Te amo ❤️🐧`,
     {
       titulo: "El gran final 🎄",
       granFinal: true,
+      parte: "Parte 2 de 2",
       cinta: "🎄 Gran final del adviento 🎄",
       insignia: "24 de 24 · ¡Lo abriste todo! ⭐",
       carta: `Y así llegamos al último día, mi amor 🥹
@@ -397,6 +428,31 @@ Gracias por abrir cada casillita que hice para ti, amor, aunque seguro intentast
       pieRegalo: "Ya está a tu cuidado, mi amor. Cuídalo bien ",
       notaRegalo: "Ya sé que ya lo tienes, pero cuenta igual, ¿eh? Era tu regalo del 24 y te lo adelanté por prevención JAJAJA 🐧",
 
+      // Lo que dice el Penpen Claus cuando lo toca
+      frasesPenpen: [
+        "¡Jo, jo, jo! 🎅",
+        "¡Hola, mamá! 🐧",
+        "Ya soy parte de la familia pingüinal 👻🔥",
+        "Prometo portarme bien… creo JAJAJA",
+        "Piru dice que te ama muchísimo 💗",
+        "¿Me das un abrazo? 🫂"
+      ],
+
+      // Atrás de la tarjeta del regalo
+      adopcion: {
+        titulo: "📄 Certificado de adopción",
+        filas: [
+          ["Nombre", "Penpen Claus 🎅"],
+          ["Especie", "Pingüino navideño"],
+          ["Mamá", "Chismily 💗"],
+          ["Familia", "Los penpens, Prius y Pendy"],
+          ["Llegada", "Adelantado, por prevención JAJAJA"],
+          ["Cuidados", "Muchos abrazos diarios"]
+        ],
+        sello: "Adoptado ✔",
+        pista: "(toca la tarjeta para voltearla 🔄)"
+      },
+
       declaracion: {
         titulo: "📜 Declaración oficial",
         subtitulo: "Con validez en todo el Polo Sur 🐧",
@@ -409,6 +465,14 @@ Gracias por abrir cada casillita que hice para ti, amor, aunque seguro intentast
         ],
         cierre: "Y que conste: no hay cambios ni devoluciones, guapa. Ya eres mi pingüina para toda la vida 🐧❤️",
         firma: "Firma del pingüino enamorado",
+        // Espacio para que ella también firme con el dedo
+        firmaElla: {
+          placeholder: "Firma aquí con tu dedito ✍️",
+          etiqueta: "Firma de la pingüina (tú)",
+          sello: "Aceptada ✔",
+          aceptada: "Declaración aceptada por ambas partes 😏❤️",
+          pista: "📸 Mándame captura cuando la firmes"
+        },
         testigos: "los penpens, Prius y Pendy 🐧🐧🐊"
       },
 
