@@ -366,7 +366,7 @@ Te amo, mi vida, y te deseo una súper feliz Navidad, guapa. Que todo te salga s
 
 Esperaré con ansias verte de nuevo antes de que acabe el año, pero mientras tanto te digo que me encantó lo que hiciste por mí. Es lo mejor que he podido recibir; me encantó como no tienes idea. Eres la mejor del mundo, mi amor.
 
-Gracias por cada día de este diciembre, por cada sonrisa que me sacas aunque estemos lejos y por quererme como me quieres. Este fue nuestro primer adviento y ojalá sea el primero de muchos más, mi pibblita.
+Gracias por acompañarme todo este diciembre, aunque haya sido de lejitos y solo hayamos podido vernos una vez. Ese único día valió por todo el mes, neta. Este fue nuestro primer adviento y ojalá sea el primero de muchos más, mi pibblita, y que en los que vienen te pueda ver muchas más veces.
 
 Te amo ❤️🐧`,
       foto: null,
