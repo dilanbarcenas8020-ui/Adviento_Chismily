@@ -934,7 +934,7 @@ h1 span { color: var(--rosa); }
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, .7) 48%, transparent 60%);
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 255, 255, .45) 48%, transparent 58%);
   background-size: 260% 100%;
   animation: brilloOro 3.2s ease-in-out infinite;
 }

@@ -385,15 +385,15 @@ Te amo ❤️🐧`,
       insignia: "24 de 24 · ¡Lo abriste todo! ⭐",
       carta: `Y así llegamos al último día, mi amor 🥹
 
-Gracias por abrir cada casillita conmigo, aunque seguro intentaste adelantarte alguna vez JAJAJA 👀. Aquí va tu último regalito y algo que tenía que quedar por escrito, oficialmente.`,
+Gracias por abrir cada casillita que hice para ti, amor, aunque seguro intentaste adelantarte JAJAJA. Aquí va tu último regalito y algo que tenía que quedar dicho y hecho, oficialmente.`,
 
       etiquetaRegalo: "🏆 Tu último regalito",
       regalo: "Un penpensito 🐧",
       regaloExtra: "(adelantado jejeje)",
       selloRegalo: "Entregado ✔",
       escogidoPorMi: true,
-      detalleRegalo: "Tu propio peluchito de pingüino para apapachar",
-      pieRegalo: "Ya está en tus manitas desde antes ",
+      detalleRegalo: "Tu Penpen Claus, añadido a la familia pingüinal 👻🔥",
+      pieRegalo: "Ya está a tu cuidado, mi amor. Cuídalo bien ",
       notaRegalo: "Ya sé que ya lo tienes, pero cuenta igual, ¿eh? Era tu regalo del 24 y te lo adelanté por prevención JAJAJA 🐧",
 
       declaracion: {
@@ -401,14 +401,14 @@ Gracias por abrir cada casillita conmigo, aunque seguro intentaste adelantarte a
         subtitulo: "Con validez en todo el Polo Sur 🐧",
         intro: "Por medio de la presente, yo, Piru, declaro oficialmente ante todos los pingüinos del mundo:",
         puntos: [
-          "Que te amo muchísimo, de aquí hasta el fin y sin pedros.",
-          "Que eres mi persona favorita del mundo mundial, de todo toño.",
+          "Que te amo muchísimo más, de aquí hasta el fin de eggs 🥚",
+          "Que eres mi persona favorita del mundo mundial, por todos los pibbles como el del 22 JAJAJA.",
           "Que aunque estemos lejitos, siempre voy a estar para ti y te voy a apoyar en todo.",
-          "Que me tienes bien desvelado, mi pibblecita, y ni me quejo 😴"
+          "Que me tienes bien desvelado, mi pibblecita, y jamás me quejaría 😴"
         ],
         cierre: "Y que conste: no hay cambios ni devoluciones, guapa. Ya eres mi pingüina para toda la vida 🐧❤️",
         firma: "Firma del pingüino enamorado",
-        testigos: "los penpens, Prius y Pendy 🐧🐧🐧"
+        testigos: "los penpens, Prius y Pendy 🐧🐧🐊"
       },
 
       teAmo: "TE AMO",
