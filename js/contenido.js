@@ -375,6 +375,8 @@ Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️�
       especial: true,
       cartaFinal: true,
       parte: "Parte 1 de 2",
+      // Notita que sale en la portada el 23 (cuando todavía no se puede abrir)
+      notaEspera: "Lo siento, amor, hoy no podrás abrir el 23 porque lo combiné con el final jijija. Te amo. Ten paciencia, pibbla 🐧❤️",
       escena: {
         // Lo que dicen los pingüinos cuando los toca: [lo que digo yo, lo que respondes tú]
         frases: [

@@ -290,7 +290,25 @@
     });
 
     pintarEstado(esDiciembre);
+    pintarNotita(esDiciembre);
     vigilarCadenas(porRomper);
+  }
+
+  // Notita en la portada para un día que ya tocaba pero se abre después (el 23)
+  function pintarNotita(esDiciembre) {
+    const nota = $("#notita");
+    if (!nota) return;
+    let texto = null;
+    if (esDiciembre) {
+      C.dias.forEach((d, i) => {
+        const n = i + 1;
+        if (d && d.notaEspera && hoyActual.d >= n && hoyActual.d < apertura(n)) texto = d.notaEspera;
+      });
+    }
+    nota.hidden = !texto;
+    if (!texto) return;
+    $("#notita-texto").textContent = texto;
+    $("#notita-firma").textContent = `— ${C.de || ""} ❤️`;
   }
 
   function pintarEstado(esDiciembre) {
@@ -1401,6 +1419,15 @@
     }
   }
   modal.querySelectorAll("[data-cerrar]").forEach((el) => el.addEventListener("click", cerrar));
+
+  // Si toca la notita, salen corazoncitos
+  const notita = $("#notita");
+  if (notita) notita.addEventListener("click", (e) => {
+    reiniciarClase(notita, "brinca");
+    estallido(e.clientX, e.clientY, { cuantos: 26, fuerza: 0.45, emojis: ["💗", "❤️", "🐧", "✨"], confeti: 0.3, anillo: false });
+    sonidoChispa();
+    vibrar(15);
+  });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
 
   // ---------------- Efectos ----------------

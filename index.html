@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/estilos.css?v=25">
+  <link rel="stylesheet" href="css/estilos.css?v=26">
 </head>
 <body>
   <!-- Dibujos reutilizables -->
@@ -61,6 +61,13 @@
       <p class="pre">Calendario de Adviento</p>
       <h1>para <span id="para">Chismily</span></h1>
       <p id="bienvenida" class="bienvenida"></p>
+      <aside id="notita" class="notita" hidden>
+        <span class="notita-cinta" aria-hidden="true"></span>
+        <p class="notita-titulo">📌 Notita para ti</p>
+        <p id="notita-texto" class="notita-texto"></p>
+        <p id="notita-firma" class="notita-firma"></p>
+        <span class="notita-pingu" aria-hidden="true"><svg><use href="#pinguino"/></svg></span>
+      </aside>
       <p id="estado" class="estado"></p>
       <div class="progreso" aria-hidden="true">
         <div class="barra"><span id="barra"></span></div>
