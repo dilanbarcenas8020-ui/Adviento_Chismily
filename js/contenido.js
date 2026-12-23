@@ -413,6 +413,13 @@ Te amo ❤️🐧`,
       titulo: "El gran final 🎄",
       granFinal: true,
       parte: "Parte 2 de 2",
+      // Si toca la 24 antes de abrir la 23
+      avisoParte1: [
+        "Epaa, ¿a dónde tan rápido? 👀 Primero abre la 23 💌",
+        "Irala, adelantándose como siempre JAJAJA. Primero tu carta, la 23 💌",
+        "💌 Primero tu última carta (la 23), mi amor… luego tu regalo 🎁"
+      ],
+      avisoListo: "🎁 ¡Listo, mi amor! Ya puedes abrir la parte 2 (la 24)",
       cinta: "🎄 Gran final del adviento 🎄",
       insignia: "24 de 24 · ¡Lo abriste todo! ⭐",
       carta: `Y así llegamos al último día, mi amor 🥹

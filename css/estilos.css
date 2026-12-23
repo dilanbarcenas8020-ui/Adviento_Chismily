@@ -682,6 +682,12 @@ h1 span { color: var(--rosa); }
   box-shadow: 0 0 0 3px #ff8fa3, 0 0 30px rgba(255, 120, 150, .85), 0 6px 14px rgba(0, 0, 0, .28);
 }
 .casilla.ultima-carta.abierta { background: linear-gradient(160deg, #fff9fa, #ffd3dc); }
+.casilla.espera-parte.hoy {
+  animation: aparecer .45s backwards;
+  box-shadow: inset 0 -6px 0 rgba(13, 31, 58, .12), 0 6px 14px rgba(0, 0, 0, .28);
+  filter: saturate(.7) brightness(.9);
+}
+.casilla.espera-parte .par-final { background: rgba(13, 31, 58, .8); }
 .casilla .par-final {
   position: absolute;
   z-index: 3;

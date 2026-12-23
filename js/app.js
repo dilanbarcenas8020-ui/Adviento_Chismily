@@ -220,6 +220,7 @@
         const svg = x.querySelector(".cadenas");
         if (svg) svg.remove();
         x.classList.add("liberada");
+        if (faltaParte1(n)) x.classList.add("espera-parte");
         x.insertAdjacentHTML("beforeend", etiquetaPar(n));
       }
     }, espera + 1850);
@@ -229,7 +230,8 @@
   function etiquetaPar(n) {
     const par = grupoFinal();
     if (par.length !== 2 || !par.includes(n)) return "";
-    return `<span class="par-final" aria-hidden="true">${n === TOTAL ? "🎁" : "💌"} ${par.indexOf(n) + 1}/2</span>`;
+    const icono = faltaParte1(n) ? "🔒" : n === TOTAL ? "🎁" : "💌";
+    return `<span class="par-final" aria-hidden="true">${icono} ${par.indexOf(n) + 1}/2</span>`;
   }
 
   function pintar() {
@@ -256,12 +258,14 @@
       b.classList.add(estado);
       if (n === TOTAL) b.classList.add("gran-final");
       else if ((C.dias[n - 1] || {}).cartaFinal) b.classList.add("ultima-carta");
+      const espera = estado !== "bloqueada" && estado !== "abierta" && faltaParte1(n);
 
       let html = `<span class="numero">${n}</span>`;
       if (n === TOTAL) html += `<span class="destello-oro" aria-hidden="true"></span><span class="estrella" aria-hidden="true">⭐</span>`;
       else if (b.classList.contains("ultima-carta")) html += `<span class="destello-oro" aria-hidden="true"></span><span class="estrella" aria-hidden="true">💌</span>`;
       const conCadenas = encadenada(n) && (estado === "bloqueada" || (estado !== "abierta" && !cadenasRotas.has(n)));
       if (!conCadenas && estado !== "bloqueada") html += etiquetaPar(n);
+      if (espera && !conCadenas) b.classList.add("espera-parte");
       if (conCadenas) {
         b.classList.add("encadenada");
         html += SVG_CADENAS;
@@ -280,7 +284,7 @@
       b.innerHTML = html;
 
       const etiquetas = { bloqueada: "bloqueada", abierta: "ya abierta", hoy: "¡se abre hoy!", nueva: "lista para abrir" };
-      b.setAttribute("aria-label", `Día ${n}, ${etiquetas[estado]}`);
+      b.setAttribute("aria-label", espera ? `Día ${n}, se abre después de la ${parteAnterior(n)}` : `Día ${n}, ${etiquetas[estado]}`);
       b.addEventListener("click", () => tocar(n, b));
       grid.appendChild(b);
     });
@@ -308,7 +312,7 @@
       if (d === TOTAL) {
         if (!pendientes) txt = "🎄 ¡Feliz Nochebuena! Ya abriste todo";
         else if (deHoy.length < 2) txt = "🎄 ¡Último día! Tu casilla 24 te espera";
-        else if (pendientes === deHoy.length) txt = `⛓️💥 ¡Cadenas rotas! Empieza por la ${deHoy[0]} 💌 y luego la ${TOTAL} 🎁`;
+        else if (pendientes === deHoy.length) txt = `⛓️💥 ¡Cadenas rotas! Abre primero la ${deHoy[0]} 💌 para desbloquear la ${TOTAL} 🎁`;
         else {
           const falta = deHoy.find((k) => !abiertos.has(k));
           txt = falta === TOTAL ? "🎁 Ahora sí… te falta tu regalo final (24)" : `💌 Te falta tu última carta (${falta})`;
@@ -375,7 +379,26 @@
       aviso(`${fraseAlAzar()} ${f === 1 ? "Esta se abre mañana." : `Faltan ${f} días para esta.`}`);
       return;
     }
+    if (faltaParte1(n)) {
+      boton.classList.remove("temblar");
+      void boton.offsetWidth;
+      boton.classList.add("temblar");
+      const frases = (C.dias[n - 1] || {}).avisoParte1;
+      aviso(frases && frases.length ? frases[Math.floor(Math.random() * frases.length)] : `💌 Primero abre la ${parteAnterior(n)}, mi amor`);
+      vibrar(40);
+      return;
+    }
     abrir(n);
+  }
+
+  // La parte 2 (casilla 24) no se abre hasta abrir la parte 1 (casilla 23)
+  function parteAnterior(n) {
+    const g = grupoFinal();
+    return g.length === 2 && g[1] === n ? g[0] : null;
+  }
+  function faltaParte1(n) {
+    const p = parteAnterior(n);
+    return p != null && !cerrada(n) && !abiertos.has(p);
   }
 
   let temporizadorAviso;
@@ -850,7 +873,7 @@
 
   // Pasar de una casilla final a la otra sin cerrar
   function irA(n) {
-    if (cerrada(n)) return;
+    if (cerrada(n) || faltaParte1(n)) return;
     modal.querySelectorAll("audio, video").forEach((a) => a.pause());
     modal.classList.remove("visible");
     setTimeout(() => abrir(n), 260);
@@ -1188,7 +1211,9 @@
     });
   }
 
+  let parte2Lista = null;
   function abrir(n) {
+    if (n === parte2Lista) parte2Lista = null;
     diaAbierto = n;
     const dd = C.dias[n - 1] || {};
     const final = !!dd.granFinal;
@@ -1271,6 +1296,7 @@
     lluviaCorazones(diaAbierto === TOTAL || (C.dias[diaAbierto - 1] || {}).especial ? 60 : 24);
     setTimeout(() => {
       modal.classList.add("mostrar-carta");
+      if (!abiertos.has(diaAbierto)) parte2Lista = grupoFinal().find((k) => parteAnterior(k) === diaAbierto) || null;
       abiertos.add(diaAbierto);
       guardarAbiertos();
       pintar();
@@ -1356,6 +1382,23 @@
     setTimeout(() => { modal.hidden = true; }, 250);
     const b = document.querySelector(`.casilla[data-dia="${diaAbierto}"]`);
     if (b) b.focus({ preventScroll: true });
+    if (parte2Lista != null) {
+      const k = parte2Lista;
+      parte2Lista = null;
+      setTimeout(() => {
+        const t = document.querySelector(`.casilla[data-dia="${k}"]`);
+        if (t) {
+          reiniciarClase(t, "liberada");
+          const r = t.getBoundingClientRect();
+          if (r.bottom > 0 && r.top < innerHeight) {
+            estallido(r.left + r.width / 2, r.top + r.height / 2, { cuantos: 40, fuerza: 0.5, emojis: ["🎁", "✨", "⭐", "💗"], confeti: 0.5, anillo: false });
+          }
+        }
+        sonidoChispa();
+        vibrar([20, 40, 20]);
+        aviso((C.dias[k - 1] || {}).avisoListo || `🎁 ¡Listo! Ya puedes abrir la parte 2 (la ${k})`);
+      }, 380);
+    }
   }
   modal.querySelectorAll("[data-cerrar]").forEach((el) => el.addEventListener("click", cerrar));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrar(); });
