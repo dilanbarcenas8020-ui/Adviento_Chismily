@@ -98,6 +98,14 @@
   }
   function cerrada(n) { return apertura(n) > disp; }
 
+  // Casillas que se abren todas juntas el último día: van encadenadas
+  function encadenada(n) {
+    if (apertura(n) !== TOTAL) return false;
+    let juntas = 0;
+    for (let k = 1; k <= TOTAL; k++) if (apertura(k) === TOTAL) juntas++;
+    return juntas > 1;
+  }
+
   function diasFaltan(h, n) {
     return Math.round((Date.UTC(AÑO, 11, n) - Date.UTC(h.y, h.m - 1, h.d)) / 86400000);
   }
@@ -113,6 +121,17 @@
   }
   const abiertos = vistaPrevia ? new Set() : leerAbiertos();
 
+  const CLAVE_CADENAS = "adviento-chismily-cadenas-" + AÑO;
+  const cadenasRotas = (() => {
+    if (vistaPrevia) return new Set();
+    try { return new Set(JSON.parse(localStorage.getItem(CLAVE_CADENAS) || "[]")); }
+    catch (e) { return new Set(); }
+  })();
+  function guardarCadenas() {
+    if (vistaPrevia) return;
+    try { localStorage.setItem(CLAVE_CADENAS, JSON.stringify([...cadenasRotas])); } catch (e) { /* nada */ }
+  }
+
   // ---------------- Pintar calendario ----------------
   let disp = 0;
   let hoyActual = hoy();
@@ -121,12 +140,97 @@
     return `<svg class="${clase}" aria-hidden="true"><use href="#${id}"/></svg>`;
   }
 
+  // Dibujo de las cadenas en X con su candado
+  const SVG_CADENAS = (() => {
+    const eslabones = (signo) => {
+      let s = "";
+      for (let k = 0; k < 8; k++) {
+        const x = signo * (5 + 9 * k) - 6.5;
+        if (k % 2 === 0) {
+          s += `<rect class="e-borde" x="${x}" y="-4.2" width="13" height="8.4" rx="4.2"/>` +
+               `<rect class="e-plano" x="${x}" y="-4.2" width="13" height="8.4" rx="4.2"/>`;
+        } else {
+          s += `<rect class="e-canto" x="${x}" y="-1.4" width="13" height="2.8" rx="1.4"/>`;
+        }
+      }
+      return s;
+    };
+    const mitad = (ang, signo, origen, dx, dy, giro) =>
+      `<g class="mitad" style="transform-origin:${origen};--dx:${dx}px;--dy:${dy}px;--giro:${giro}deg">` +
+      `<g transform="translate(50 50) rotate(${ang})">${eslabones(signo)}</g></g>`;
+    return `<svg class="cadenas" viewBox="0 0 100 100" aria-hidden="true">` +
+      mitad(45, -1, "25px 25px", -14, -10, -30) + mitad(45, 1, "75px 75px", 14, 6, 35) +
+      mitad(-45, -1, "25px 75px", -14, 6, 30) + mitad(-45, 1, "75px 25px", 14, -10, -35) +
+      `<circle class="chispazo" cx="50" cy="50" r="7"/>` +
+      `<g class="candado-cadena">` +
+      `<path class="arco" d="M43.5 50 V43 a6.5 6.5 0 0 1 13 0 V50"/>` +
+      `<rect class="cuerpo" x="38" y="48" width="24" height="19" rx="4"/>` +
+      `<circle class="ojo" cx="50" cy="55.5" r="2.3"/><rect class="ojo" x="49" y="56.5" width="2" height="5" rx="1"/>` +
+      `</g></svg>`;
+  })();
+
+  let sincronizado = esLocal;
+  const rompiendo = {};
+  let obsCadenas = null;
+
+  function vigilarCadenas(botones) {
+    if (obsCadenas) { obsCadenas.disconnect(); obsCadenas = null; }
+    if (!botones.length || !sincronizado) return;
+    if (movimientoReducido) {
+      botones.forEach((b) => cadenasRotas.add(+b.dataset.dia));
+      guardarCadenas();
+      pintar();
+      return;
+    }
+    if (!("IntersectionObserver" in window)) {
+      botones.forEach((b) => romperCadenas(+b.dataset.dia, b));
+      return;
+    }
+    obsCadenas = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => {
+        if (en.intersectionRatio < 0.6) return;
+        obsCadenas.unobserve(en.target);
+        romperCadenas(+en.target.dataset.dia, en.target);
+      });
+    }, { threshold: [0.6] });
+    botones.forEach((b) => obsCadenas.observe(b));
+  }
+
+  function romperCadenas(n, b) {
+    if (rompiendo[n] != null || cadenasRotas.has(n)) return;
+    const espera = 450;
+    rompiendo[n] = performance.now() + espera;
+    b.classList.add("rompiendo");
+    b.style.setProperty("--r", espera + "ms");
+    const casilla = () => document.querySelector(`.casilla[data-dia="${n}"]`);
+    setTimeout(() => {
+      const x = casilla();
+      if (!x || !x.classList.contains("rompiendo")) return;
+      const r = x.getBoundingClientRect();
+      estallido(r.left + r.width / 2, r.top + r.height / 2,
+        { cuantos: 30, fuerza: 0.45, emojis: ["✨", "⭐", "💥", "💗"], confeti: 0.55, anillo: false });
+    }, espera + 800);
+    setTimeout(() => {
+      cadenasRotas.add(n);
+      guardarCadenas();
+      delete rompiendo[n];
+      const x = casilla();
+      if (x && x.classList.contains("encadenada")) {
+        x.classList.remove("encadenada", "rompiendo");
+        const svg = x.querySelector(".cadenas");
+        if (svg) svg.remove();
+        x.classList.add("liberada");
+      }
+    }, espera + 1850);
+  }
+
   function pintar() {
     hoyActual = hoy();
     disp = disponibles(hoyActual);
     const esDiciembre = hoyActual.y === AÑO && hoyActual.m === 12;
     const grid = $("#calendario");
     grid.innerHTML = "";
+    const porRomper = [];
 
     ORDEN.forEach((n, i) => {
       const b = document.createElement("button");
@@ -146,7 +250,21 @@
 
       let html = `<span class="numero">${n}</span>`;
       if (n === TOTAL) html += `<span class="destello-oro" aria-hidden="true"></span><span class="estrella" aria-hidden="true">⭐</span>`;
-      if (estado === "bloqueada") html += svgUso("candado", "candado");
+      const conCadenas = encadenada(n) && (estado === "bloqueada" || (estado !== "abierta" && !cadenasRotas.has(n)));
+      if (conCadenas) {
+        b.classList.add("encadenada");
+        html += SVG_CADENAS;
+        if (estado !== "bloqueada") {
+          if (rompiendo[n] != null) {
+            b.classList.add("rompiendo");
+            b.style.setProperty("--r", Math.round(rompiendo[n] - performance.now()) + "ms");
+          } else {
+            porRomper.push(b);
+          }
+        }
+      } else if (estado === "bloqueada") {
+        html += svgUso("candado", "candado");
+      }
       if (estado === "abierta") html += svgUso("pinguino", "mini-pingu");
       b.innerHTML = html;
 
@@ -157,6 +275,7 @@
     });
 
     pintarEstado(esDiciembre);
+    vigilarCadenas(porRomper);
   }
 
   function pintarEstado(esDiciembre) {
@@ -176,11 +295,11 @@
       for (let k = 1; k <= TOTAL; k++) if (apertura(k) === d) deHoy.push(k);
       const pendientes = deHoy.filter((k) => !abiertos.has(k)).length;
       if (d === TOTAL) {
-        txt = pendientes ? (deHoy.length > 1 ? `🎄 ¡Último día! Hoy se abren ${deHoy.length} casillas` : "🎄 ¡Último día! Tu casilla 24 te espera") : "🎄 ¡Feliz Nochebuena! Ya abriste todo";
+        txt = pendientes ? (deHoy.length > 1 ? `⛓️💥 ¡Se rompieron las cadenas! Hoy se abren ${deHoy.length} casillas` : "🎄 ¡Último día! Tu casilla 24 te espera") : "🎄 ¡Feliz Nochebuena! Ya abriste todo";
       } else if (!deHoy.length) {
         const manana = [];
         for (let k = 1; k <= TOTAL; k++) if (apertura(k) === d + 1) manana.push(k);
-        txt = manana.length > 1 ? `🤫 Hoy no hay casilla nueva… mañana se abren ${manana.length} 👀` : "🐧 Vuelve mañana por tu siguiente sorpresa";
+        txt = manana.length > 1 ? `⛓️ Hoy no hay casilla nueva… mañana se rompen las cadenas 👀` : "🐧 Vuelve mañana por tu siguiente sorpresa";
       } else {
         txt = pendientes ? `💌 Hoy es ${d} de diciembre: ¡tienes una sorpresa nueva!` : "🐧 Vuelve mañana por tu siguiente sorpresa";
       }
@@ -230,6 +349,10 @@
       const f = diasFaltan(hoyActual, apertura(n));
       if (n === TOTAL) {
         aviso(`⭐ Esa es la más especial de todas, mi amor… ${f === 1 ? "Se abre mañana 👀" : `Faltan ${f} días para el gran final 👀`}`);
+        return;
+      }
+      if (encadenada(n)) {
+        aviso(`⛓️ Esta está encadenada hasta el gran final, mi amor… ${f === 1 ? "Se abre mañana 👀" : `Faltan ${f} días 👀`}`);
         return;
       }
       aviso(`${fraseAlAzar()} ${f === 1 ? "Esta se abre mañana." : `Faltan ${f} días para esta.`}`);
@@ -1063,7 +1186,7 @@
 
   pintar();
   nieve();
-  sincronizarHora().then(pintar);
+  sincronizarHora().then(() => { sincronizado = true; pintar(); });
 
   // A medianoche se desbloquea la nueva casilla sin recargar
   setInterval(() => {
