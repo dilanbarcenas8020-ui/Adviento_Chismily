@@ -135,8 +135,10 @@
       else if (esDiciembre && n === hoyActual.d) estado = "hoy";
       else estado = "nueva";
       b.classList.add(estado);
+      if (n === TOTAL) b.classList.add("gran-final");
 
       let html = `<span class="numero">${n}</span>`;
+      if (n === TOTAL) html += `<span class="destello-oro" aria-hidden="true"></span><span class="estrella" aria-hidden="true">⭐</span>`;
       if (estado === "bloqueada") html += svgUso("candado", "candado");
       if (estado === "abierta") html += svgUso("pinguino", "mini-pingu");
       b.innerHTML = html;
@@ -212,6 +214,10 @@
       void boton.offsetWidth;
       boton.classList.add("temblar");
       const f = diasFaltan(hoyActual, n);
+      if (n === TOTAL) {
+        aviso(`⭐ Esa es la más especial de todas, mi amor… ${f === 1 ? "Se abre mañana 👀" : `Faltan ${f} días para el gran final 👀`}`);
+        return;
+      }
       aviso(`${fraseAlAzar()} ${f === 1 ? "Esta se abre mañana." : `Faltan ${f} días para esta.`}`);
       return;
     }
@@ -239,10 +245,12 @@
   function armarCarta(n) {
     const d = C.dias[n - 1] || {};
     const carta = $("#carta");
+    const final = !!d.granFinal;
     carta.innerHTML = "";
-    carta.className = d.especial ? "carta especial" : "carta";
+    carta.className = final ? "carta final" : d.especial ? "carta especial" : "carta";
 
-    if (d.especial) {
+    if (final) carta.appendChild(foquitos());
+    if (d.especial || final) {
       carta.insertAdjacentHTML("beforeend",
         svgUso("pinguino", "esquina-pingu izq") + svgUso("pinguino", "esquina-pingu der"));
       if (d.cinta) {
@@ -394,11 +402,16 @@
 
       const v = document.createElement("div");
       v.className = mio ? "vale vale-mio" : "vale cupon";
-      v.innerHTML = `<p class="vale-etiqueta">${mio ? "🏆 Te ganaste" : "🎟️ Cupón canjeable"}</p>`;
+      if (final) v.classList.add("vale-oro");
+      const etiqueta = el("p", "vale-etiqueta", d.etiquetaRegalo || (mio ? "🏆 Te ganaste" : "🎟️ Cupón canjeable"));
+      v.appendChild(etiqueta);
+      if (final) v.insertAdjacentHTML("beforeend", svgUso("pinguino", "vale-penpen"));
       const nombre = document.createElement("p");
       nombre.className = "vale-nombre";
       nombre.textContent = d.regalo;
       v.appendChild(nombre);
+      if (d.regaloExtra) v.appendChild(el("p", "vale-extra", d.regaloExtra));
+      if (d.selloRegalo) v.appendChild(el("span", "sello-entregado", d.selloRegalo));
       if (d.detalleRegalo) {
         const det = document.createElement("p");
         det.className = "vale-detalle";
@@ -407,7 +420,8 @@
       }
       const pie = document.createElement("p");
       pie.className = "vale-pie";
-      pie.innerHTML = (mio ? "Ya está listo para ti " : "Válido cuando quieras · No caduca ") + svgUso("pinguino", "vale-pingu");
+      pie.textContent = d.pieRegalo || (mio ? "Ya está listo para ti " : "Válido cuando quieras · No caduca ");
+      pie.insertAdjacentHTML("beforeend", svgUso("pinguino", "vale-pingu"));
       v.appendChild(pie);
       if (!mio) {
         const talon = document.createElement("p");
@@ -428,11 +442,17 @@
       if (ref) carta.querySelectorAll("figure.foto").forEach((f) => carta.insertBefore(f, ref));
     }
 
+    if (final) {
+      carta.appendChild(resumenAdviento());
+      if (d.declaracion) carta.appendChild(declaracion(d.declaracion));
+      carta.appendChild(teAmoFinal(d));
+    }
+
     if (C.de) {
       const firma = document.createElement("p");
       firma.className = "firma";
       firma.textContent = `Con amor, ${C.de}`;
-      if (d.especial) {
+      if (d.especial || final) {
         const sello = document.createElement("span");
         sello.className = "sello-carta";
         sello.textContent = "♥";
@@ -449,20 +469,240 @@
     txt.appendChild(document.createTextNode(DATOS[n - 1]));
     dato.appendChild(txt);
     carta.appendChild(dato);
+
+    if (final) observarFinal(carta);
+  }
+
+  // ---------------- Piezas del gran final ----------------
+  function el(tag, clase, texto) {
+    const e = document.createElement(tag);
+    if (clase) e.className = clase;
+    if (texto != null) e.textContent = texto;
+    return e;
+  }
+
+  function foquitos() {
+    const cont = el("div", "foquitos");
+    cont.setAttribute("aria-hidden", "true");
+    cont.innerHTML = '<svg viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 2 Q50 30 100 2" fill="none" stroke="#2f5d3a" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
+    const colores = ["#e64a5f", "#f4c95d", "#4caf7a", "#5aa9e6", "#ffb7c9"];
+    const N = 11;
+    for (let k = 0; k < N; k++) {
+      const x = (k + 0.5) / N;
+      const y = (1 - x) * (1 - x) * 2 + 2 * (1 - x) * x * 30 + x * x * 2;
+      const b = el("span", "foquito");
+      b.style.left = x * 100 + "%";
+      b.style.top = y + 1 + "px";
+      b.style.setProperty("--c", colores[k % colores.length]);
+      b.style.setProperty("--k", k);
+      cont.appendChild(b);
+    }
+    return cont;
+  }
+
+  function resumenAdviento() {
+    const dias = C.dias.filter(Boolean);
+    const contar = (f) => dias.filter(f).length;
+    const sumar = (k) => dias.reduce((a, x) => a + lista(x[k]).length, 0);
+    const items = [
+      [TOTAL, "📅", "casilla", "casillas"],
+      [contar((x) => x.regalo), "🎁", "regalito", "regalitos"],
+      [contar((x) => x.cancion), "🎶", "canción", "canciones"],
+      [sumar("foto"), "📸", "foto", "fotos"],
+      [contar((x) => x.especial), "💌", "carta", "cartas"],
+      [contar((x) => x.poema), "📝", "poema", "poemas"],
+      [sumar("audio"), "🎙️", "audio", "audios"],
+      [sumar("video"), "🎬", "video", "videos"]
+    ].filter((it) => it[0] > 0);
+
+    const caja = el("section", "resumen");
+    caja.appendChild(el("h3", "", "Tu adviento en números"));
+    const grid = el("div", "resumen-grid");
+    const item = (num, emoji, etiqueta, amor) => {
+      const it = el("div", amor ? "resumen-item amor" : "resumen-item");
+      const nn = el("span", "resumen-num", String(num));
+      if (typeof num === "number") nn.dataset.valor = num;
+      it.append(el("span", "resumen-emoji", emoji), nn, el("span", "resumen-label", etiqueta));
+      return it;
+    };
+    items.forEach(([num, emoji, uno, varios]) => grid.appendChild(item(num, emoji, num === 1 ? uno : varios)));
+    grid.appendChild(item("∞", "❤️", "te amos", true));
+    caja.appendChild(grid);
+    return caja;
+  }
+
+  function declaracion(dc) {
+    const s = el("section", "declaracion");
+    s.append(el("h3", "", dc.titulo || "📜 Declaración oficial"), el("p", "decl-sub", dc.subtitulo || "Con validez en todo el Polo Sur 🐧"));
+    if (dc.intro) s.appendChild(el("p", "decl-intro", dc.intro));
+    if (dc.puntos && dc.puntos.length) {
+      const ol = el("ol");
+      dc.puntos.forEach((t) => ol.appendChild(el("li", "", t)));
+      s.appendChild(ol);
+    }
+    if (dc.cierre) s.appendChild(el("p", "decl-cierre", dc.cierre));
+    const firmas = el("div", "decl-firmas");
+    const f = el("div", "decl-firma");
+    f.append(el("span", "rubrica", C.de || "Piru"), el("span", "linea", dc.firma || "Firma del pingüino enamorado"));
+    const sello = el("div", "decl-sello", "♥");
+    sello.setAttribute("aria-hidden", "true");
+    firmas.append(f, sello);
+    s.appendChild(firmas);
+    if (dc.testigos) s.appendChild(el("p", "decl-testigos", "Testigos: " + dc.testigos));
+    return s;
+  }
+
+  function teAmoFinal(d) {
+    const s = el("section", "te-amo-final");
+    s.tabIndex = 0;
+    s.setAttribute("role", "button");
+    s.setAttribute("aria-label", (d.teAmo || "TE AMO") + ". Tócalo.");
+    const cor = el("span", "te-amo-corazon", "❤️");
+    cor.setAttribute("aria-hidden", "true");
+    s.appendChild(cor);
+    const letras = el("div", "te-amo-letras");
+    letras.setAttribute("aria-hidden", "true");
+    let k = 0;
+    String(d.teAmo || "TE AMO").trim().split(/\s+/).forEach((palabra) => {
+      const linea = el("span", "te-amo-linea");
+      [...palabra].forEach((ch) => {
+        const l = el("span", "l", ch);
+        l.style.setProperty("--n", k++);
+        linea.appendChild(l);
+      });
+      letras.appendChild(linea);
+    });
+    s.appendChild(letras);
+    if (d.subTeAmo) s.appendChild(el("p", "te-amo-sub", d.subTeAmo));
+    s.appendChild(el("p", "te-amo-pista", "(tócalo 💥)"));
+
+    const reventarAqui = (x, y) => {
+      estallido(x, y, { cuantos: 70, emojis: ["💗", "❤️", "💖", "💘", "🐧"], confeti: 0.45 });
+      sonidoChispa();
+      vibrar(25);
+    };
+    s.addEventListener("click", (e) => {
+      const r = letras.getBoundingClientRect();
+      reventarAqui(e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+    });
+    s.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      const r = letras.getBoundingClientRect();
+      reventarAqui(r.left + r.width / 2, r.top + r.height / 2);
+    });
+    return s;
+  }
+
+  let observador = null;
+  function observarFinal(carta) {
+    if (observador) observador.disconnect();
+    if (!("IntersectionObserver" in window)) {
+      carta.querySelectorAll(".te-amo-final").forEach((x) => x.classList.add("encendido"));
+      return;
+    }
+    observador = new IntersectionObserver((entradas) => {
+      entradas.forEach((en) => {
+        if (!en.isIntersecting) return;
+        const t = en.target;
+        observador.unobserve(t);
+        if (t.classList.contains("resumen")) contarHacia(t);
+        if (t.classList.contains("te-amo-final")) {
+          t.classList.add("encendido");
+          setTimeout(() => {
+            if (modal.hidden || !t.isConnected) return;
+            const r = t.querySelector(".te-amo-letras").getBoundingClientRect();
+            estallido(r.left + r.width / 2, r.top + r.height / 2, { cuantos: 120, emojis: ["💗", "❤️", "💖", "✨", "🐧"], confeti: 0.5 });
+            sonidoChispa();
+            vibrar([30, 40, 60]);
+          }, 1050);
+        }
+      });
+    }, { threshold: 0.45 });
+    carta.querySelectorAll(".resumen, .te-amo-final").forEach((x) => observador.observe(x));
+  }
+
+  function contarHacia(seccion) {
+    seccion.querySelectorAll(".resumen-num[data-valor]").forEach((num, i) => {
+      const fin = +num.dataset.valor;
+      if (movimientoReducido) return;
+      const t0 = performance.now() + i * 90;
+      num.textContent = "0";
+      const paso = (ahora) => {
+        const t = Math.min(1, Math.max(0, (ahora - t0) / 900));
+        num.textContent = String(Math.round(fin * (1 - Math.pow(1 - t, 3))));
+        if (t < 1) requestAnimationFrame(paso);
+      };
+      requestAnimationFrame(paso);
+    });
   }
 
   function abrir(n) {
     diaAbierto = n;
+    const final = !!(C.dias[n - 1] || {}).granFinal;
     armarCarta(n);
     $("#sobre-num").textContent = n;
     modal.classList.remove("abriendo", "mostrar-carta");
+    modal.classList.toggle("final", final);
+    if (final) reiniciarCaja();
     if (abiertos.has(n)) modal.classList.add("mostrar-carta");
     modal.hidden = false;
     document.body.classList.add("sin-scroll");
     modal.scrollTop = 0;
     requestAnimationFrame(() => modal.classList.add("visible"));
-    setTimeout(() => (abiertos.has(n) ? $(".cerrar") : $("#sobre")).focus({ preventScroll: true }), 50);
+    setTimeout(() => (abiertos.has(n) ? $(".cerrar") : final ? caja : $("#sobre")).focus({ preventScroll: true }), 50);
   }
+
+  // ---------------- La caja del día 24 ----------------
+  const caja = $("#caja");
+  const cajaTexto = $("#caja-texto");
+  let golpes = 0;
+
+  function reiniciarCaja() {
+    golpes = 0;
+    caja.className = "caja-final";
+    cajaTexto.innerHTML = "Tu último regalo 🎁<br><b>Tócalo 3 veces</b>";
+  }
+
+  caja.addEventListener("animationend", (e) => {
+    if (e.target.classList.contains("caja-salto")) caja.classList.remove("golpe");
+  });
+
+  caja.addEventListener("click", () => {
+    if (modal.classList.contains("abriendo")) return;
+    golpes++;
+    if (golpes < 3 && !movimientoReducido) {
+      caja.classList.remove("golpe");
+      void caja.offsetWidth;
+      caja.classList.add("golpe", "paso" + golpes);
+      cajaTexto.innerHTML = golpes === 1 ? "¿Qué será? 👀<br><b>2 más</b>" : "¡Ya casi! 😳<br><b>1 más…</b>";
+      sonidoTic(golpes);
+      vibrar(golpes === 1 ? 20 : 45);
+      return;
+    }
+
+    modal.classList.add("abriendo");
+    caja.classList.remove("golpe");
+    caja.classList.add("explota");
+    const r = caja.getBoundingClientRect();
+    const cx = r.left + r.width / 2;
+    const cy = r.top + r.height * 0.5;
+    sonidoBoom();
+    vibrar([60, 40, 140]);
+    estallido(cx, cy, { cuantos: 190, fuerza: 1.25, flash: true });
+    const mc = $(".modal-caja");
+    mc.classList.remove("sacudir");
+    void mc.offsetWidth;
+    mc.classList.add("sacudir");
+    setTimeout(() => {
+      modal.classList.add("mostrar-carta");
+      abiertos.add(diaAbierto);
+      guardarAbiertos();
+      pintar();
+      lluviaCorazones(70, ["💗", "❤️", "⭐", "🐧", "✨", "🎁", "🎄"]);
+      fuegosArtificiales(4200);
+    }, movimientoReducido ? 0 : 650);
+  });
 
   $("#sobre").addEventListener("click", () => {
     if (modal.classList.contains("abriendo")) return;
@@ -492,9 +732,9 @@
   // ---------------- Efectos ----------------
   const movimientoReducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function lluviaCorazones(cuantos) {
+  function lluviaCorazones(cuantos, lista) {
     if (movimientoReducido) return;
-    const simbolos = ["💗", "❤️", "❄️", "🐧", "✨", "💌"];
+    const simbolos = lista || ["💗", "❤️", "❄️", "🐧", "✨", "💌"];
     for (let i = 0; i < cuantos; i++) {
       const s = document.createElement("span");
       s.className = "corazon";
@@ -507,6 +747,261 @@
       document.body.appendChild(s);
       setTimeout(() => s.remove(), 6000);
     }
+  }
+
+  // ---- Explosión y fuegos artificiales (lienzo encima de todo) ----
+  const fx = { c: null, ctx: null, parts: [], r: 1, corriendo: false, antes: 0, sprites: {} };
+  const COLORES = ["#e64a5f", "#ffb7c9", "#f4c95d", "#bfe0fb", "#ffffff", "#7fd1b9", "#c7364b"];
+
+  function fxPreparar() {
+    if (fx.c) return true;
+    const c = document.createElement("canvas");
+    if (!c.getContext) return false;
+    c.className = "fx";
+    c.setAttribute("aria-hidden", "true");
+    document.body.appendChild(c);
+    fx.c = c;
+    fx.ctx = c.getContext("2d");
+    const medir = () => {
+      fx.r = Math.min(window.devicePixelRatio || 1, 2);
+      c.width = innerWidth * fx.r;
+      c.height = innerHeight * fx.r;
+    };
+    medir();
+    addEventListener("resize", medir);
+    return true;
+  }
+
+  function sprite(e) {
+    if (!fx.sprites[e]) {
+      const s = document.createElement("canvas");
+      s.width = s.height = 72;
+      const x = s.getContext("2d");
+      x.font = '54px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif';
+      x.textAlign = "center";
+      x.textBaseline = "middle";
+      x.fillText(e, 36, 40);
+      fx.sprites[e] = s;
+    }
+    return fx.sprites[e];
+  }
+
+  function fxArrancar() {
+    if (fx.corriendo) return;
+    fx.corriendo = true;
+    fx.antes = performance.now();
+    requestAnimationFrame(fxPaso);
+  }
+
+  function fxPaso(ahora) {
+    const { ctx, c, r } = fx;
+    const dt = Math.min(3, Math.max(0.2, (ahora - fx.antes) / 16.67));
+    fx.antes = ahora;
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (let i = fx.parts.length - 1; i >= 0; i--) {
+      const p = fx.parts[i];
+      p.vida += dt;
+      const t = p.vida / p.max;
+      if (t >= 1) { fx.parts.splice(i, 1); continue; }
+
+      if (p.tipo === "flash") {
+        ctx.fillStyle = `rgba(255,248,225,${0.9 * (1 - t) * (1 - t)})`;
+        ctx.fillRect(0, 0, c.width, c.height);
+        continue;
+      }
+      if (p.tipo === "anillo") {
+        const e = 1 - Math.pow(1 - t, 3);
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, e * p.radio, 0, Math.PI * 2);
+        ctx.strokeStyle = `rgba(255,214,102,${1 - t})`;
+        ctx.lineWidth = (1 - t) * 16 * r;
+        ctx.stroke();
+        continue;
+      }
+
+      p.vx *= Math.pow(p.drag, dt);
+      p.vy = p.vy * Math.pow(p.drag, dt) + p.g * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.rot += p.vrot * dt;
+      const a = t > 0.7 ? (1 - t) / 0.3 : 1;
+      ctx.globalAlpha = a;
+
+      if (p.tipo === "confeti") {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.scale(1, Math.cos(p.vida * 0.18 + p.fase));
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      } else if (p.tipo === "emoji") {
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot * 0.3);
+        ctx.drawImage(sprite(p.e), -p.tam / 2, -p.tam / 2, p.tam, p.tam);
+        ctx.restore();
+      } else if (p.tipo === "chispa") {
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = a * 0.25;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tam * 2.6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.globalAlpha = a;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.tam, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+    }
+    if (fx.parts.length) requestAnimationFrame(fxPaso);
+    else { fx.corriendo = false; ctx.clearRect(0, 0, c.width, c.height); }
+  }
+
+  // Explota desde un punto (coordenadas de la pantalla)
+  function estallido(x, y, op) {
+    if (movimientoReducido || !fxPreparar()) return;
+    const o = Object.assign({ cuantos: 140, fuerza: 1, emojis: ["💗", "❤️", "🐧", "✨", "⭐", "🎁", "💌"], confeti: 0.65, flash: false, anillo: true }, op || {});
+    const r = fx.r;
+    const X = x * r, Y = y * r;
+    if (o.flash) fx.parts.push({ tipo: "flash", vida: 0, max: 16 });
+    if (o.anillo) fx.parts.push({ tipo: "anillo", x: X, y: Y, radio: Math.max(innerWidth, innerHeight) * 0.6 * r * o.fuerza, vida: 0, max: 42 });
+    for (let i = 0; i < o.cuantos; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const vel = (3 + Math.random() * 13) * o.fuerza * r;
+      const p = {
+        x: X, y: Y,
+        vx: Math.cos(ang) * vel,
+        vy: Math.sin(ang) * vel - 3 * r,
+        g: 0.2 * r, drag: 0.972,
+        vida: 0, max: 85 + Math.random() * 75,
+        rot: Math.random() * 6, vrot: (Math.random() - 0.5) * 0.35
+      };
+      if (Math.random() < o.confeti || !o.emojis.length) {
+        p.tipo = "confeti";
+        p.color = COLORES[i % COLORES.length];
+        p.w = (6 + Math.random() * 6) * r;
+        p.h = (10 + Math.random() * 9) * r;
+        p.fase = Math.random() * 6;
+      } else {
+        p.tipo = "emoji";
+        p.e = o.emojis[i % o.emojis.length];
+        p.tam = (20 + Math.random() * 24) * r;
+        p.g = 0.14 * r;
+      }
+      fx.parts.push(p);
+    }
+    fxArrancar();
+  }
+
+  // Un cohete de fuegos artificiales
+  function cohete(x, y) {
+    if (!fxPreparar()) return;
+    const r = fx.r;
+    const color = COLORES[Math.floor(Math.random() * 6)];
+    const n = 46;
+    for (let i = 0; i < n; i++) {
+      const ang = (i / n) * Math.PI * 2;
+      const vel = (2.4 + Math.random() * 2.6) * r;
+      fx.parts.push({
+        tipo: "chispa", color, tam: (1.6 + Math.random() * 1.2) * r,
+        x: x * r, y: y * r, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
+        g: 0.05 * r, drag: 0.965, vida: 0, max: 60 + Math.random() * 30, rot: 0, vrot: 0
+      });
+    }
+    for (let i = 0; i < 4; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      fx.parts.push({
+        tipo: "emoji", e: ["💗", "❤️", "⭐", "✨"][i], tam: 22 * r,
+        x: x * r, y: y * r, vx: Math.cos(ang) * 2 * r, vy: Math.sin(ang) * 2 * r,
+        g: 0.04 * r, drag: 0.97, vida: 0, max: 80, rot: 0, vrot: 0
+      });
+    }
+    fxArrancar();
+  }
+
+  function fuegosArtificiales(ms) {
+    if (movimientoReducido) return;
+    const fin = performance.now() + ms;
+    const uno = () => {
+      if (performance.now() > fin || modal.hidden) return;
+      cohete(innerWidth * (0.12 + Math.random() * 0.76), innerHeight * (0.1 + Math.random() * 0.38));
+      if (Math.random() < 0.5) sonidoPum();
+      setTimeout(uno, 380 + Math.random() * 360);
+    };
+    uno();
+  }
+
+  function vibrar(patron) {
+    try { if (navigator.vibrate) navigator.vibrate(patron); } catch (e) { /* nada */ }
+  }
+
+  // ---- Soniditos (se generan aquí mismo, sin archivos) ----
+  let audioCtx = null;
+  function sonido() {
+    try {
+      const A = window.AudioContext || window.webkitAudioContext;
+      if (!A) return null;
+      if (!audioCtx) audioCtx = new A();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tono(ctx, frec, t0, dur, vol, tipo) {
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = tipo || "sine";
+    o.frequency.setValueAtTime(frec, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol, t0 + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g);
+    g.connect(ctx.destination);
+    o.start(t0);
+    o.stop(t0 + dur + 0.05);
+  }
+  function ruido(ctx, t0, dur, vol, desde, hasta) {
+    const largo = Math.floor(ctx.sampleRate * dur);
+    const buf = ctx.createBuffer(1, largo, ctx.sampleRate);
+    const datos = buf.getChannelData(0);
+    for (let i = 0; i < largo; i++) datos[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / largo, 3);
+    const src = ctx.createBufferSource();
+    src.buffer = buf;
+    const f = ctx.createBiquadFilter();
+    f.type = "lowpass";
+    f.frequency.setValueAtTime(desde, t0);
+    f.frequency.exponentialRampToValueAtTime(hasta, t0 + dur);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(vol, t0);
+    src.connect(f);
+    f.connect(g);
+    g.connect(ctx.destination);
+    src.start(t0);
+  }
+  function sonidoTic(n) {
+    const ctx = sonido();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    tono(ctx, n === 1 ? 587 : 784, t, 0.16, 0.12, "triangle");
+    tono(ctx, n === 1 ? 880 : 1175, t + 0.07, 0.18, 0.08, "triangle");
+  }
+  function sonidoBoom() {
+    const ctx = sonido();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    ruido(ctx, t, 0.6, 0.55, 2400, 90);
+    tono(ctx, 90, t, 0.35, 0.25, "sine");
+    [1046.5, 1318.5, 1568, 2093].forEach((f, i) => tono(ctx, f, t + 0.18 + i * 0.09, 0.7, 0.07, "sine"));
+  }
+  function sonidoChispa() {
+    const ctx = sonido();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    [1318.5, 1568, 2093].forEach((f, i) => tono(ctx, f, t + i * 0.06, 0.45, 0.05, "sine"));
+  }
+  function sonidoPum() {
+    if (!audioCtx || audioCtx.state !== "running") return;
+    ruido(audioCtx, audioCtx.currentTime, 0.35, 0.18, 1600, 120);
   }
 
   function nieve() {

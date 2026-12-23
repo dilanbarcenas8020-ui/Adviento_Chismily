@@ -20,6 +20,8 @@
 //    detalleRegalo: texto chiquito debajo del regalo (opcional).
 //    notaRegalo:    para cambiar la frase de "sin pena" de ese vale (opcional).
 //    escogidoPorMi: true si el regalo ya lo escogiste tú (ella no lo elige).
+//    granFinal: true solo en el día 24 (caja que explota, foquitos, resumen,
+//               declaración y TE AMO gigante). Sus textos están en ese día.
 //
 //  Si algo no lo vas a usar, déjalo en null o bórralo.
 //  Cuidado: cada texto va entre comillas invertidas `así` y cada día
@@ -374,13 +376,43 @@ Te amo ❤️🐧`,
       audio: null,
     },
 
-    // ---------------- Día 24 ----------------
+    // ---------------- Día 24 · EL GRAN FINAL ----------------
+    // Este día se abre con una caja que hay que tocar 3 veces y explota.
     {
-      titulo: "¡Te ganaste un regalito! 🎁",
-      carta: null,
+      titulo: "El gran final 🎄",
+      granFinal: true,
+      cinta: "🎄 Gran final del adviento 🎄",
+      insignia: "24 de 24 · ¡Lo abriste todo! ⭐",
+      carta: `Y así llegamos al último día, mi amor 🥹
+
+Gracias por abrir cada casillita conmigo, aunque seguro intentaste adelantarte alguna vez JAJAJA 👀. Aquí va tu último regalito y algo que tenía que quedar por escrito, oficialmente.`,
+
+      etiquetaRegalo: "🏆 Tu último regalito",
       regalo: "Un penpensito 🐧",
+      regaloExtra: "(adelantado jejeje)",
+      selloRegalo: "Entregado ✔",
       escogidoPorMi: true,
       detalleRegalo: "Tu propio peluchito de pingüino para apapachar",
+      pieRegalo: "Ya está en tus manitas desde antes ",
+      notaRegalo: "Ya sé que ya lo tienes, pero cuenta igual, ¿eh? Era tu regalo del 24 y te lo adelanté por prevención JAJAJA 🐧",
+
+      declaracion: {
+        titulo: "📜 Declaración oficial",
+        subtitulo: "Con validez en todo el Polo Sur 🐧",
+        intro: "Por medio de la presente, yo, Piru, declaro oficialmente ante todos los pingüinos del mundo:",
+        puntos: [
+          "Que te amo muchísimo, de aquí hasta el fin y sin pedros.",
+          "Que eres mi persona favorita del mundo mundial, de todo toño.",
+          "Que aunque estemos lejitos, siempre voy a estar para ti y te voy a apoyar en todo.",
+          "Que me tienes bien desvelado, mi pibblecita, y ni me quejo 😴"
+        ],
+        cierre: "Y que conste: no hay cambios ni devoluciones, guapa. Ya eres mi pingüina para toda la vida 🐧❤️",
+        firma: "Firma del pingüino enamorado",
+        testigos: "los penpens, Prius y Pendy 🐧🐧🐧"
+      },
+
+      teAmo: "TE AMO",
+      subTeAmo: "¡Feliz Navidad, mi amor! 🎄",
       foto: null,
       pieDeFoto: null,
       audio: null,
