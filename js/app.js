@@ -489,6 +489,17 @@
       carta.appendChild(texto);
     }
 
+    // Foto que se revela como polaroid, entre los párrafos
+    if (d.fotoRevelar && d.fotoRevelar.src) {
+      const fr = fotoRevelable(d.fotoRevelar);
+      const texto = carta.querySelector(".texto");
+      const ps = texto ? texto.querySelectorAll(":scope > p") : [];
+      const k = d.fotoRevelar.despuesDelParrafo;
+      if (k && ps[k - 1]) ps[k - 1].after(fr);
+      else carta.appendChild(fr);
+      if (ultima && !movimientoReducido && "IntersectionObserver" in window) fr.classList.add("revelable");
+    }
+
     // Canción (link de YouTube o Spotify)
     if (d.cancion) {
       const url = String(d.cancion);
@@ -733,7 +744,7 @@
       [TOTAL, "📅", "casilla", "casillas"],
       [contar((x) => x.regalo), "🎁", "regalito", "regalitos"],
       [contar((x) => x.cancion), "🎶", "canción", "canciones"],
-      [sumar("foto"), "📸", "foto", "fotos"],
+      [sumar("foto") + contar((x) => x.fotoRevelar && x.fotoRevelar.src), "📸", "foto", "fotos"],
       [contar((x) => x.especial), "💌", "carta", "cartas"],
       [contar((x) => x.poema), "📝", "poema", "poemas"],
       [sumar("audio"), "🎙️", "audio", "audios"],
@@ -983,6 +994,8 @@
   const MITAD_IZQ = "M50 16 C46 8 38 2 28 2 C14 2 2 13 2 28 C2 48 20 66 50 88 L46 76 L53 64 L46 52 L53 40 L47 28 Z";
   const MITAD_DER = "M50 16 C54 8 62 2 72 2 C86 2 98 13 98 28 C98 48 80 66 50 88 L46 76 L53 64 L46 52 L53 40 L47 28 Z";
 
+  const CORAZON_ENTERO = "M50 16 C46 8 38 2 28 2 C14 2 2 13 2 28 C2 48 20 66 50 88 C80 66 98 48 98 28 C98 13 86 2 72 2 C62 2 54 8 50 16 Z";
+
   function corazonCompartido(n) {
     const g = grupoFinal();
     if (g.length !== 2 || !g.includes(n)) return null;
@@ -994,10 +1007,23 @@
     s.appendChild(el("h3", "", cfg.titulo || "Las dos mitades 💞"));
     if (!completo && cfg.explica) s.appendChild(el("p", "cf-explica", cfg.explica));
     const esc = el("div", "cf-escenario");
+    // La foto del 22 se parte en dos: una mitad en cada casilla
+    const foto = cfg.foto ? String(cfg.foto).replace(/"/g, "") : null;
+    const enc = Object.assign({ x: -7, y: -44, ancho: 110, alto: 195.6 }, cfg.encuadre || {});
+    const imagen = (id) => foto
+      ? `<image class="cf-foto" href="${foto}" x="${enc.x}" y="${enc.y}" width="${enc.ancho}" height="${enc.alto}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/>`
+      : "";
+    const pieza = (clase, id, d, conFoto) => {
+      return `<svg class="${clase}" viewBox="0 0 100 90" aria-hidden="true">` +
+        `<defs><clipPath id="${id}"><path d="${d}"/></clipPath></defs>` +
+        `<path class="cf-relleno" d="${d}"/>${conFoto ? imagen(id) : ""}<path class="cf-contorno" d="${d}"/></svg>`;
+    };
+    if (foto) s.classList.add("con-foto");
     esc.innerHTML =
       '<div class="cf-corazon">' +
-      `<svg class="cf-mitad izq ${tiene(a) ? "tiene" : "falta"}" viewBox="0 0 100 90" aria-hidden="true"><path d="${MITAD_IZQ}"/></svg>` +
-      `<svg class="cf-mitad der ${tiene(b) ? "tiene" : "falta"}" viewBox="0 0 100 90" aria-hidden="true"><path d="${MITAD_DER}"/></svg>` +
+      pieza(`cf-mitad izq ${tiene(a) ? "tiene" : "falta"}`, "cf-recorte-izq", MITAD_IZQ, tiene(a)) +
+      pieza(`cf-mitad der ${tiene(b) ? "tiene" : "falta"}`, "cf-recorte-der", MITAD_DER, tiene(b)) +
+      (completo ? pieza("cf-entero", "cf-recorte-todo", CORAZON_ENTERO, true) : "") +
       '</div>' +
       `<span class="cf-pingu izq">${svgUso("pinguino", "")}</span>` +
       `<span class="cf-pingu der">${svgUso("pinguino", "")}</span>`;
@@ -1005,6 +1031,7 @@
       el("span", "cf-etiqueta izq", tiene(a) ? `casilla ${a} ✔` : `casilla ${a} ❓`),
       el("span", "cf-etiqueta der", tiene(b) ? `casilla ${b} ✔` : `casilla ${b} ❓`)
     );
+    if (completo && foto && cfg.pieFoto) esc.appendChild(el("span", "cf-pie-foto", cfg.pieFoto));
     s.appendChild(esc);
     const otro = tiene(a) ? b : a;
     const falta = otro === TOTAL ? cfg.faltaRegalo : cfg.faltaCarta;
@@ -1055,6 +1082,81 @@
         }
       }, 1150);
     }, 450);
+  }
+
+  // Polaroid sin revelar: hay que "sacudirla" (tocarla) para que aparezca la foto
+  const CLAVE_REVELADA = "adviento-chismily-revelada-" + AÑO;
+  function fotoRevelable(cfg) {
+    const f = el("figure", "revelar");
+    f.setAttribute("role", "button");
+    f.tabIndex = 0;
+    f.setAttribute("aria-label", "Foto sin revelar. Tócala para sacudirla.");
+    const marco = el("div", "revelar-marco");
+    const cuadro = el("div", "revelar-foto");
+    const img = document.createElement("img");
+    img.src = cfg.src;
+    img.alt = cfg.alt || "Nosotros el 22 de diciembre";
+    img.decoding = "async";
+    const velo = el("span", "revelar-velo");
+    cuadro.append(img, velo, el("span", "revelar-flash"));
+    marco.append(el("span", "revelar-cinta"), cuadro, el("figcaption", "revelar-pie", cfg.pie || ""));
+    const instr = el("div", "revelar-instruccion", cfg.instruccion || "Sacúdela como polaroid 📸");
+    f.append(marco, instr, el("div", "revelar-pista", cfg.pista || "(tócala para sacudirla)"));
+    if (cfg.nota) f.appendChild(el("div", "revelar-nota", cfg.nota));
+
+    const TOQUES = 4;
+    const pasos = cfg.pasos || [];
+    let toques = 0, lista = false;
+    const pintarP = (p) => {
+      img.style.filter = `brightness(${(0.3 + 0.7 * p).toFixed(3)}) contrast(${(0.55 + 0.45 * p).toFixed(3)}) saturate(${p.toFixed(3)}) sepia(${(0.8 * (1 - p)).toFixed(3)}) blur(${(6 * (1 - p)).toFixed(2)}px)`;
+      velo.style.opacity = (Math.pow(1 - p, 0.8) * 0.94).toFixed(3);
+    };
+    const marcarRevelada = () => {
+      lista = true;
+      f.classList.add("revelada");
+      f.setAttribute("aria-label", img.alt);
+    };
+
+    let guardada = false;
+    if (!vistaPrevia) { try { guardada = localStorage.getItem(CLAVE_REVELADA) === "1"; } catch (_) { /* nada */ } }
+    pintarP(guardada ? 1 : 0);
+    if (guardada) marcarRevelada();
+
+    const tocar = () => {
+      if (!movimientoReducido) reiniciarClase(marco, "sacude");
+      if (lista) {
+        if (!f.classList.contains("revelada")) return;
+        const r = cuadro.getBoundingClientRect();
+        estallido(r.left + r.width / 2, r.top + r.height * 0.4, { cuantos: 24, fuerza: 0.45, emojis: ["💗", "❤️", "📸", "✨"], confeti: 0.3, anillo: false });
+        sonidoChispa();
+        vibrar(15);
+        return;
+      }
+      toques = movimientoReducido ? TOQUES : toques + 1;
+      const p = Math.min(1, toques / TOQUES);
+      pintarP(p);
+      sonidoTic(toques);
+      vibrar(25);
+      if (p < 1) {
+        if (pasos[toques - 1]) instr.textContent = pasos[toques - 1];
+        return;
+      }
+      lista = true;
+      instr.textContent = cfg.revelando || "📸 Revelando…";
+      setTimeout(() => {
+        marcarRevelada();
+        if (!vistaPrevia) { try { localStorage.setItem(CLAVE_REVELADA, "1"); } catch (_) { /* nada */ } }
+        if (!f.isConnected) return;
+        reiniciarClase(f, "flash");
+        sonidoFoto();
+        vibrar([20, 30, 70]);
+        const r = cuadro.getBoundingClientRect();
+        estallido(r.left + r.width / 2, r.top + r.height / 2, { cuantos: 90, fuerza: 0.7, emojis: ["📸", "💗", "❤️", "✨", "🐧"], confeti: 0.45 });
+      }, movimientoReducido ? 0 : 950);
+    };
+    f.addEventListener("click", tocar);
+    f.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tocar(); } });
+    return f;
   }
 
   // "Con amor, Piru" que se escribe solito
@@ -1741,6 +1843,14 @@
     ruido(ctx, t + 0.02, 0.45, 0.4, 1200, 90);
     tono(ctx, 110, t, 0.3, 0.2, "sine");
     [880, 1108.7, 1318.5, 1760].forEach((f, i) => tono(ctx, f, t + 0.2 + i * 0.09, 0.7, 0.06, "sine"));
+  }
+  function sonidoFoto() {
+    const ctx = sonido();
+    if (!ctx) return;
+    const t = ctx.currentTime;
+    ruido(ctx, t, 0.05, 0.55, 6000, 2500);
+    ruido(ctx, t + 0.09, 0.07, 0.4, 4000, 1500);
+    [1318.5, 1760, 2093].forEach((fr, i) => tono(ctx, fr, t + 0.28 + i * 0.08, 0.5, 0.05, "sine"));
   }
   function sonidoSqueak() {
     const ctx = sonido();

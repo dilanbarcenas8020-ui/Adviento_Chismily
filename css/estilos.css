@@ -1777,6 +1777,7 @@ h1 span { color: var(--rosa); }
   margin-top: 6px;
   -webkit-tap-highlight-color: transparent;
 }
+.corazon-final.con-foto .cf-escenario { height: 292px; }
 .corazon-final.completo .cf-escenario { cursor: pointer; }
 .cf-corazon {
   position: absolute;
@@ -1786,34 +1787,43 @@ h1 span { color: var(--rosa); }
   height: 104px;
   margin-left: -58px;
 }
+.corazon-final.con-foto .cf-corazon { top: 6px; width: 204px; height: 184px; margin-left: -102px; }
 .cf-corazon.golpe { animation: golpeCorazon .45s ease; }
 .corazon-final.latiendo .cf-corazon:not(.golpe) { animation: latidoGrande 1.3s ease-in-out infinite; }
-.cf-mitad {
+.cf-mitad, .cf-entero {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  transition: transform 1.1s cubic-bezier(.6, 0, .3, 1.2);
 }
-.cf-mitad path {
-  fill: var(--rojo);
+.cf-mitad { transition: transform 1.1s cubic-bezier(.6, 0, .3, 1.2); }
+.cf-relleno { fill: var(--rojo); transition: fill .6s ease; }
+.cf-mitad.der .cf-relleno { fill: #f2687b; }
+.cf-contorno {
+  fill: none;
   stroke: #ffffff;
   stroke-width: 2;
   stroke-linejoin: round;
-  transition: fill .6s ease, stroke .6s ease;
+  transition: stroke .6s ease, opacity .4s ease;
 }
-.cf-mitad.der path { fill: #f2687b; }
-.cf-mitad.falta path {
-  fill: rgba(255, 255, 255, .65);
-  stroke: var(--rojo);
-  stroke-dasharray: 5 4;
-}
+.corazon-final.con-foto .cf-contorno { stroke-width: 1.4; }
+.cf-mitad.falta .cf-relleno { fill: rgba(255, 255, 255, .65); }
+.cf-mitad.falta .cf-contorno { stroke: var(--rojo); stroke-dasharray: 5 4; }
+.corazon-final.con-foto .cf-mitad.falta .cf-contorno { stroke-dasharray: 3.5 3; }
 .cf-mitad.falta { animation: parpadeoMitad 1.6s ease-in-out infinite; }
 .cf-mitad.izq { transform: translateX(-74px) rotate(-14deg); }
 .cf-mitad.der { transform: translateX(74px) rotate(14deg); }
-.corazon-final.unidos .cf-mitad { transform: none; }
-.corazon-final.unidos .cf-mitad path { fill: var(--rojo); stroke: var(--rojo); }
+.corazon-final.con-foto .cf-mitad.izq { transform: translateX(-30px) rotate(-10deg); }
+.corazon-final.con-foto .cf-mitad.der { transform: translateX(30px) rotate(10deg); }
+.corazon-final.con-foto .cf-mitad.tiene { filter: drop-shadow(0 4px 8px rgba(120, 30, 50, .3)); }
+.corazon-final.unidos .cf-mitad,
+.corazon-final.con-foto.unidos .cf-mitad { transform: none; }
+.corazon-final.unidos .cf-mitad .cf-relleno { fill: var(--rojo); }
+.corazon-final.unidos .cf-mitad .cf-contorno { stroke: var(--rojo); }
+.cf-entero { opacity: 0; transition: opacity .5s ease 1s; }
+.cf-entero .cf-contorno { stroke: var(--rojo); stroke-width: 2.4; }
+.corazon-final.unidos .cf-entero { opacity: 1; }
 .corazon-final.latiendo .cf-corazon { filter: drop-shadow(0 0 16px rgba(230, 74, 95, .55)); }
 .cf-pingu {
   position: absolute;
@@ -1822,9 +1832,12 @@ h1 span { color: var(--rosa); }
   height: 78px;
   transition: transform 1s cubic-bezier(.5, 0, .3, 1.3);
 }
+.corazon-final.con-foto .cf-pingu { bottom: 2px; width: 54px; height: 68px; }
 .cf-pingu svg { width: 100%; height: 100%; }
 .cf-pingu.izq { left: calc(50% - 114px); }
 .cf-pingu.der { right: calc(50% - 114px); }
+.corazon-final.con-foto .cf-pingu.izq { left: calc(50% - 102px); }
+.corazon-final.con-foto .cf-pingu.der { right: calc(50% - 102px); }
 .cf-pingu.der svg { scale: -1 1; }
 .corazon-final.unidos .cf-pingu.izq { transform: translateX(42px); }
 .corazon-final.unidos .cf-pingu.der { transform: translateX(-42px); }
@@ -1841,7 +1854,24 @@ h1 span { color: var(--rosa); }
 }
 .cf-etiqueta.izq { left: calc(50% - 74px); }
 .cf-etiqueta.der { left: calc(50% + 74px); }
+.corazon-final.con-foto .cf-etiqueta { top: 198px; }
+.corazon-final.con-foto .cf-etiqueta.izq { left: calc(50% - 76px); }
+.corazon-final.con-foto .cf-etiqueta.der { left: calc(50% + 76px); }
 .corazon-final.unidos .cf-etiqueta { opacity: 0; }
+.cf-pie-foto {
+  position: absolute;
+  top: 194px;
+  left: 0;
+  right: 0;
+  font-family: "Caveat", cursive;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--rojo-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity .6s ease 1.5s, transform .6s ease 1.5s;
+}
+.corazon-final.unidos .cf-pie-foto { opacity: 1; transform: none; }
 .carta .cf-texto {
   margin: 8px 6px 0;
   font-family: "Caveat", cursive;
@@ -1864,6 +1894,111 @@ h1 span { color: var(--rosa); }
   animation: latido 1.6s ease-in-out infinite;
 }
 .cf-boton:focus-visible { outline: 3px solid var(--rosa); outline-offset: 3px; }
+
+/* ---- Polaroid del 22 que se revela sacudiéndola ---- */
+.carta .revelar {
+  margin: 26px 0 28px;
+  text-align: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.carta .revelar:focus-visible { outline: 3px solid var(--rosa); outline-offset: 6px; border-radius: 10px; }
+.carta .revelar.revelable { opacity: 0; transform: translateY(18px); transition: opacity .9s ease, transform .9s ease; }
+.carta .revelar.revelable.visto { opacity: 1; transform: none; }
+.revelar-marco {
+  position: relative;
+  display: block;
+  width: min(268px, 88%);
+  margin: 0 auto;
+  padding: 12px 12px 0;
+  border-radius: 3px;
+  background: #ffffff;
+  box-shadow: 0 16px 32px rgba(13, 31, 58, .28), 0 2px 6px rgba(0, 0, 0, .12);
+  transform: rotate(-2.5deg);
+}
+.revelar-marco.sacude { animation: sacudirFoto .5s ease; }
+.revelar-cinta {
+  position: absolute;
+  z-index: 3;
+  top: -12px;
+  left: 50%;
+  width: 88px;
+  height: 24px;
+  margin-left: -44px;
+  background: rgba(255, 183, 201, .82);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .15);
+  transform: rotate(-4deg);
+  clip-path: polygon(0 8%, 6% 0, 12% 10%, 20% 0, 30% 8%, 40% 0, 50% 10%, 60% 0, 70% 8%, 80% 0, 88% 10%, 94% 0, 100% 8%, 100% 92%, 94% 100%, 86% 90%, 76% 100%, 66% 92%, 56% 100%, 46% 90%, 36% 100%, 26% 92%, 16% 100%, 8% 90%, 0 100%);
+}
+.revelar-foto {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #2b302f;
+}
+.revelar-foto img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 36%;
+  transition: filter 1.1s ease;
+}
+.revelar-velo {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 42%, #4d524a, #2c3034 78%);
+  transition: opacity 1.1s ease;
+}
+.revelar-flash {
+  position: absolute;
+  inset: 0;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+}
+.revelar.flash .revelar-flash { animation: flashFoto .8s ease-out; }
+.carta .revelar-pie {
+  display: block;
+  padding: 10px 4px 14px;
+  font-family: "Caveat", cursive;
+  font-size: 1.55rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--noche);
+}
+.carta .revelar-instruccion {
+  margin-top: 16px;
+  font: 600 .98rem/1.3 "Fredoka", system-ui, sans-serif;
+  color: var(--rojo-2);
+}
+.carta .revelar-pista { margin-top: 2px; font-size: .78rem; color: #8a7a8e; }
+.carta .revelar-nota {
+  display: none;
+  margin: 18px 2px 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  font-family: "Caveat", cursive;
+  font-size: 1.45rem;
+  line-height: 1.25;
+  color: var(--noche);
+  background: #fff0f4;
+  box-shadow: inset 0 0 0 1.5px rgba(230, 74, 95, .18);
+}
+.revelar.revelada .revelar-instruccion,
+.revelar.revelada .revelar-pista { display: none; }
+.revelar.revelada .revelar-nota { display: block; animation: subir .6s ease; }
+@keyframes sacudirFoto {
+  0% { transform: rotate(-2.5deg); }
+  18% { transform: translateX(7px) rotate(5deg); }
+  38% { transform: translateX(-7px) rotate(-9deg); }
+  58% { transform: translateX(5px) rotate(4deg); }
+  78% { transform: translateX(-3px) rotate(-5deg); }
+  100% { transform: rotate(-2.5deg); }
+}
+@keyframes flashFoto { 0% { opacity: .95; } 100% { opacity: 0; } }
 
 /* ---- "Con amor, Piru" que se escribe solo ---- */
 .carta .firma-animada {
