@@ -391,7 +391,7 @@ Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️�
           ["Te amo, mi pibblita ❤️", "❤️"]
         ]
       },
-      recuerdos: "Nuestro diciembre en fotitos 📸",
+      recuerdos: "Nuestro adviento en fotitos 📸",
       // Foto del 22 que sale sin revelar: hay que sacudirla (tocarla) como polaroid.
       // Va justo después del párrafo 3 (el de que me encantó pasar el día juntos).
       fotoRevelar: {
