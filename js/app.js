@@ -91,6 +91,13 @@
     return Math.min(h.d, TOTAL);
   }
 
+  // Día en que se abre cada casilla (por defecto, su mismo número)
+  function apertura(n) {
+    const a = (C.dias[n - 1] || {}).abreDia;
+    return a ? Math.max(n, Math.min(TOTAL, a)) : n;
+  }
+  function cerrada(n) { return apertura(n) > disp; }
+
   function diasFaltan(h, n) {
     return Math.round((Date.UTC(AÑO, 11, n) - Date.UTC(h.y, h.m - 1, h.d)) / 86400000);
   }
@@ -130,9 +137,9 @@
       b.style.setProperty("--i", i);
 
       let estado;
-      if (n > disp) estado = "bloqueada";
+      if (cerrada(n)) estado = "bloqueada";
       else if (abiertos.has(n)) estado = "abierta";
-      else if (esDiciembre && n === hoyActual.d) estado = "hoy";
+      else if (esDiciembre && apertura(n) === hoyActual.d) estado = "hoy";
       else estado = "nueva";
       b.classList.add(estado);
       if (n === TOTAL) b.classList.add("gran-final");
@@ -153,7 +160,7 @@
   }
 
   function pintarEstado(esDiciembre) {
-    const abiertasValidas = [...abiertos].filter((n) => n <= disp).length;
+    const abiertasValidas = [...abiertos].filter((n) => !cerrada(n)).length;
     $("#contador").textContent = `${abiertasValidas} de ${TOTAL}`;
     $("#barra").style.width = (abiertasValidas / TOTAL) * 100 + "%";
 
@@ -165,10 +172,17 @@
       txt = f === 1 ? "🎁 ¡Mañana se abre la primera casilla!" : `❄️ Faltan ${f} días para abrir la primera casilla`;
     } else if (esDiciembre && hoyActual.d <= TOTAL) {
       const d = hoyActual.d;
+      const deHoy = [];
+      for (let k = 1; k <= TOTAL; k++) if (apertura(k) === d) deHoy.push(k);
+      const pendientes = deHoy.filter((k) => !abiertos.has(k)).length;
       if (d === TOTAL) {
-        txt = abiertos.has(TOTAL) ? "🎄 ¡Feliz Nochebuena! Ya abriste todo" : "🎄 ¡Último día! Tu casilla 24 te espera";
+        txt = pendientes ? (deHoy.length > 1 ? `🎄 ¡Último día! Hoy se abren ${deHoy.length} casillas` : "🎄 ¡Último día! Tu casilla 24 te espera") : "🎄 ¡Feliz Nochebuena! Ya abriste todo";
+      } else if (!deHoy.length) {
+        const manana = [];
+        for (let k = 1; k <= TOTAL; k++) if (apertura(k) === d + 1) manana.push(k);
+        txt = manana.length > 1 ? `🤫 Hoy no hay casilla nueva… mañana se abren ${manana.length} 👀` : "🐧 Vuelve mañana por tu siguiente sorpresa";
       } else {
-        txt = abiertos.has(d) ? "🐧 Vuelve mañana por tu siguiente sorpresa" : `💌 Hoy es ${d} de diciembre: ¡tienes una sorpresa nueva!`;
+        txt = pendientes ? `💌 Hoy es ${d} de diciembre: ¡tienes una sorpresa nueva!` : "🐧 Vuelve mañana por tu siguiente sorpresa";
       }
     } else {
       txt = "🎄 ¡Feliz Navidad! Todas las casillas están abiertas";
@@ -209,11 +223,11 @@
   }
 
   function tocar(n, boton) {
-    if (n > disp) {
+    if (cerrada(n)) {
       boton.classList.remove("temblar");
       void boton.offsetWidth;
       boton.classList.add("temblar");
-      const f = diasFaltan(hoyActual, n);
+      const f = diasFaltan(hoyActual, apertura(n));
       if (n === TOTAL) {
         aviso(`⭐ Esa es la más especial de todas, mi amor… ${f === 1 ? "Se abre mañana 👀" : `Faltan ${f} días para el gran final 👀`}`);
         return;

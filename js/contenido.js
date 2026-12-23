@@ -355,6 +355,7 @@ Sabes que te amo infinitamente, pues que no se te olvide nunca, mi amor ❤️�
     // ---------------- Día 23 ----------------
     {
       titulo: "Mi última palabra de adviento ❄️",
+      abreDia: 24, // se abre junto con el 24
       especial: true,
       cinta: "✨ Última carta del adviento ✨",
       insignia: "Feliz Navidad, guapa 🎄",
